@@ -1,0 +1,80 @@
+{
+  "document_name": "Apptio / Clarity Monthly Burn Report",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Clarity PPM / Apptio TBM",
+  "reporting_period": "2026-05",
+  "projects": [
+    {
+      "market": "Philippines",
+      "project_type": "App Demise",
+      "cost_center": "CC-APAC-001",
+      "approved_budget_usd": 450000,
+      "cumulative_spend_usd": 460000,
+      "monthly_burn_usd": 15000,
+      "forecast_at_completion": 460000,
+      "variance_usd": 10000,
+      "variance_pct": 2.2
+    },
+    {
+      "market": "Vietnam",
+      "project_type": "App Demise",
+      "cost_center": "CC-APAC-002",
+      "approved_budget_usd": 400000,
+      "cumulative_spend_usd": 208000,
+      "monthly_burn_usd": 42000,
+      "forecast_at_completion": 584000,
+      "variance_usd": 184000,
+      "variance_pct": 46.0
+    },
+    {
+      "market": "Indonesia",
+      "project_type": "App Demise",
+      "cost_center": "CC-APAC-003",
+      "approved_budget_usd": 380000,
+      "cumulative_spend_usd": 95000,
+      "monthly_burn_usd": 19000,
+      "forecast_at_completion": 380000,
+      "variance_usd": 0,
+      "variance_pct": 0.0
+    },
+    {
+      "market": "ASP",
+      "project_type": "App Demise",
+      "cost_center": "CC-APAC-004",
+      "approved_budget_usd": 500000,
+      "cumulative_spend_usd": 150000,
+      "monthly_burn_usd": 25000,
+      "forecast_at_completion": 500000,
+      "variance_usd": 0,
+      "variance_pct": 0.0
+    },
+    {
+      "market": "ASP",
+      "project_type": "Tier 1 Uplift",
+      "cost_center": "CC-APAC-004-T1",
+      "approved_budget_usd": 300000,
+      "cumulative_spend_usd": 120000,
+      "monthly_burn_usd": 20000,
+      "forecast_at_completion": 300000,
+      "variance_usd": 0,
+      "variance_pct": 0.0
+    },
+    {
+      "market": "HK",
+      "project_type": "App Demise",
+      "cost_center": "CC-APAC-005",
+      "approved_budget_usd": 420000,
+      "cumulative_spend_usd": 80000,
+      "monthly_burn_usd": 16000,
+      "forecast_at_completion": 420000,
+      "variance_usd": 0,
+      "variance_pct": 0.0
+    }
+  ],
+  "baseline_reference": {
+    "market": "Philippines",
+    "cost_per_milestone_usd": 11000,
+    "cost_per_story_point_usd": 395
+  }
+}

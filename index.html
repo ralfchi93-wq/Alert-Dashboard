@@ -1,0 +1,3187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross-Market Risk Intelligence Dashboard</title>
+<style>
+/* ============================================
+   CROSS-MARKET RISK INTELLIGENCE DASHBOARD
+   Design System & Layout
+   ============================================ */
+
+:root {
+  --hsbc-red: #DB0011;
+  --deep-navy: #1A2B4A;
+  --bg-canvas: #F5F7FA;
+  --surface: #FFFFFF;
+  --success: #107E3E;
+  --warning: #E8A838;
+  --error: #DB0011;
+  --info: #0072C6;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border: #E0E0E0;
+  --header-height: 64px;
+  --summary-height: 120px;
+  --status-height: 32px;
+  --widget-gap: 16px;
+  --widget-padding: 24px;
+  --radius: 4px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-hover: 0 8px 24px rgba(0,0,0,0.10);
+  --shadow-modal: 0 25px 50px -12px rgba(0,0,0,0.25);
+  --hsbc-grey: #9FA1A4;
+  --hsbc-light-grey: #F3F4F6;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-canvas); color: var(--text-primary); overflow: hidden; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Hexagon pattern for backgrounds */
+.hex-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-7.5L27.99 34H28v2.31h-.01L17 42.65V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--deep-navy); color: #fff; display: flex; align-items: center;
+  padding: 0 24px; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.header::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-7.5L27.99 34H28v2.31h-.01L17 42.65V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.header-left { display: flex; align-items: center; gap: 12px; flex: 1; position: relative; z-index: 1; }
+.logo-icon {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+}
+.logo-icon svg { width: 100%; height: 100%; }
+.header-title { font-size: 16px; font-weight: 600; letter-spacing: 0.3px; position: relative; z-index: 1; }
+.header-center { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+.header-right { display: flex; align-items: center; gap: 16px; margin-left: auto; position: relative; z-index: 1; }
+.header-center { display: flex; align-items: center; gap: 12px; }
+.header-right { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+
+.select-styled {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; padding: 6px 28px 6px 12px; border-radius: var(--radius);
+  font-size: 13px; cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+}
+.select-styled option { background: var(--deep-navy); color: #fff; }
+
+.btn-header {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; padding: 6px 14px; border-radius: var(--radius); font-size: 13px;
+  cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s ease;
+}
+.btn-header:hover { background: rgba(255,255,255,0.2); }
+.btn-header.primary { background: var(--hsbc-red); border-color: var(--hsbc-red); }
+.btn-header.primary:hover { background: #b8000e; }
+.btn-header.info { background: var(--info); border-color: var(--info); }
+.btn-header.info:hover { background: #005a9e; }
+
+.alert-bell { position: relative; cursor: pointer; padding: 6px; }
+.alert-bell .badge {
+  position: absolute; top: 0; right: 0; background: var(--hsbc-red); color: #fff;
+  font-size: 10px; font-weight: 600; width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; border: 2px solid var(--deep-navy);
+}
+.alert-bell.pulse .badge { animation: pulseRed 2s infinite; }
+
+.user-pill { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.user-avatar {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--hsbc-red);
+  display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;
+}
+
+.demo-toggle { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.8); }
+.demo-toggle input[type="checkbox"] { accent-color: var(--hsbc-red); cursor: pointer; }
+
+/* Main Layout */
+.main-container {
+  position: fixed; top: var(--header-height); left: 0; right: 0; bottom: var(--status-height);
+  overflow-y: auto; padding: var(--widget-gap);
+}
+
+/* Executive Summary Cards */
+.summary-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--widget-gap);
+  margin-bottom: var(--widget-gap); height: var(--summary-height);
+}
+.summary-card {
+  background: var(--surface); border-radius: var(--radius-lg); padding: var(--widget-padding);
+  box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: center;
+  cursor: pointer; transition: all 0.25s ease; border-left: 4px solid transparent;
+  position: relative; z-index: 1;
+}
+.summary-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.summary-card.red { border-left-color: var(--error); }
+.summary-card.amber { border-left-color: var(--warning); }
+.summary-card.green { border-left-color: var(--success); }
+.summary-card.gray { border-left-color: #999; }
+.summary-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 8px; }
+.summary-value { font-size: 32px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+.summary-value .rag { font-size: 20px; }
+
+/* Widgets Grid */
+.widgets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--widget-gap); }
+.widget {
+  background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  padding: var(--widget-padding); display: flex; flex-direction: column; min-height: 380px;
+  position: relative; z-index: 1;
+}
+.widget-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.widget-title { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); }
+.widget-meta { font-size: 11px; color: var(--text-secondary); }
+.widget-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.widget-badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 12px; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.widget-badge:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.badge-amber { background: rgba(232,168,56,0.15); color: #9a6b15; }
+.badge-red { background: rgba(219,0,17,0.1); color: var(--hsbc-red); }
+.badge-green { background: rgba(16,126,62,0.1); color: var(--success); }
+
+.widget-body { flex: 1; position: relative; min-height: 0; }
+.widget-footer { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-secondary); }
+
+.alert-banner {
+  padding: 8px 12px; border-radius: var(--radius); font-size: 12px; font-weight: 600;
+  margin-bottom: 12px; display: none; align-items: center; gap: 8px;
+}
+.alert-banner.visible { display: flex; }
+.alert-banner.amber { background: rgba(232,168,56,0.12); color: #9a6b15; border: 1px solid rgba(232,168,56,0.25); }
+.alert-banner.red { background: rgba(219,0,17,0.08); color: var(--hsbc-red); border: 1px solid rgba(219,0,17,0.2); }
+
+/* Tooltip */
+.tooltip {
+  position: fixed; background: var(--deep-navy); color: #fff; padding: 8px 12px;
+  border-radius: var(--radius); font-size: 12px; pointer-events: none; z-index: 9999;
+  opacity: 0; transition: opacity 0.15s ease; max-width: 280px; line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.tooltip.visible { opacity: 1; }
+
+/* Slide-in Detail Panel (Alert) */
+.overlay-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 2000;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+}
+.overlay-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.detail-panel {
+  position: fixed; top: 0; right: 0; width: 480px; height: 100%;
+  background: var(--surface); z-index: 2001; transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex; flex-direction: column; box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+}
+.detail-panel.open { transform: translateX(0); }
+
+.panel-header {
+  padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex;
+  justify-content: space-between; align-items: flex-start;
+}
+.panel-header-info { flex: 1; }
+.panel-alert-id { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 4px; }
+.panel-alert-title { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.panel-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-secondary); padding: 4px; line-height: 1; }
+.panel-close:hover { color: var(--text-primary); }
+
+.severity-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px;
+  font-weight: 600; margin-top: 8px;
+}
+.severity-red { background: rgba(219,0,17,0.1); color: var(--hsbc-red); }
+.severity-amber { background: rgba(232,168,56,0.15); color: #9a6b15; }
+
+.panel-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 24px; gap: 4px; }
+.panel-tab {
+  padding: 12px 16px; font-size: 12px; font-weight: 600; color: var(--text-secondary);
+  border-bottom: 2px solid transparent; cursor: pointer; background: none; border-top: none; border-left: none; border-right: none;
+  transition: all 0.15s ease;
+}
+.panel-tab.active { color: var(--hsbc-red); border-bottom-color: var(--hsbc-red); }
+.panel-tab:hover { color: var(--text-primary); }
+
+.panel-content { flex: 1; overflow-y: auto; padding: 20px 24px; }
+.panel-section { margin-bottom: 20px; }
+.panel-section-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 8px; }
+.panel-section-body { font-size: 13px; line-height: 1.6; color: var(--text-primary); }
+.panel-field { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.panel-field-label { color: var(--text-secondary); }
+.panel-field-value { font-weight: 600; }
+
+.panel-footer {
+  padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 12px;
+}
+.btn {
+  flex: 1; padding: 10px; border-radius: var(--radius); font-size: 13px; font-weight: 600;
+  cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text-primary);
+  transition: all 0.15s ease; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn:hover { background: var(--bg-canvas); }
+.btn.primary { background: var(--hsbc-red); border-color: var(--hsbc-red); color: #fff; }
+.btn.primary:hover { background: #b8000e; }
+
+/* ============================================
+   MARKET PERSONNEL PANEL
+   ============================================ */
+.market-panel {
+  position: fixed; top: 0; right: 0; width: 480px; height: 100%;
+  background: var(--surface); z-index: 2002; transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex; flex-direction: column; box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+}
+.market-panel.open { transform: translateX(0); }
+
+.market-panel-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 2001;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+}
+.market-panel-overlay.open { opacity: 1; pointer-events: auto; }
+
+.market-panel-header {
+  padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex;
+  justify-content: space-between; align-items: flex-start; background: var(--bg-canvas);
+}
+.market-panel-title { font-size: 16px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 10px; }
+.market-panel-sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.market-panel-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-secondary); padding: 4px; line-height: 1; }
+.market-panel-close:hover { color: var(--text-primary); }
+
+.market-panel-content { flex: 1; overflow-y: auto; padding: 20px 24px; }
+
+.mp-section { margin-bottom: 20px; }
+.mp-section-title {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+  color: var(--text-secondary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+}
+.mp-count { font-size: 11px; font-weight: 600; color: #fff; background: var(--deep-navy); padding: 2px 8px; border-radius: 10px; }
+
+.mp-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 14px 16px; margin-bottom: 8px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.mp-card:hover { box-shadow: var(--shadow-card); transform: translateY(-1px); }
+.mp-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.mp-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--deep-navy); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+}
+.mp-name { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.mp-role {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+  padding: 2px 8px; border-radius: 4px; margin-left: auto;
+}
+.mp-role.tl { background: rgba(0,114,198,0.1); color: var(--info); }
+.mp-role.pm { background: rgba(16,126,62,0.1); color: var(--success); }
+
+.mp-projects-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+.mp-projects { display: flex; flex-wrap: wrap; gap: 6px; }
+.mp-chip {
+  font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--bg-canvas);
+}
+.mp-chip.demise { background: rgba(219,0,17,0.06); color: var(--hsbc-red); border-color: rgba(219,0,17,0.15); }
+.mp-chip.uplift { background: rgba(0,114,198,0.06); color: var(--info); border-color: rgba(0,114,198,0.15); }
+
+.mp-empty { font-size: 12px; color: var(--text-secondary); font-style: italic; padding: 8px 0; }
+
+.market-panel-footer {
+  padding: 16px 24px; border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end;
+}
+
+/* Market node cursor hint */
+.network-node { cursor: pointer; }
+
+/* Status Bar */
+.status-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; height: var(--status-height);
+  background: var(--surface); border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; font-size: 11px; color: var(--text-secondary); z-index: 500;
+}
+.status-sources { display: flex; gap: 16px; }
+.source-item { display: flex; align-items: center; gap: 4px; }
+.source-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+
+/* Animations */
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 0 0 rgba(219,0,17,0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(219,0,17,0); }
+  100% { box-shadow: 0 0 0 0 rgba(219,0,17,0); }
+}
+@keyframes pulseGlowRed {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(219,0,17,0.5)); }
+  50% { filter: drop-shadow(0 0 12px rgba(219,0,17,0.8)); }
+}
+@keyframes pulseGlowAmber {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(232,168,56,0.4)); }
+  50% { filter: drop-shadow(0 0 10px rgba(232,168,56,0.7)); }
+}
+@keyframes dash { to { stroke-dashoffset: -20; } }
+
+/* Dashboard entrance animations */
+@keyframes staggerFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.summary-card { animation: staggerFadeIn 0.5s ease both; }
+.summary-card:nth-child(1) { animation-delay: 0.05s; }
+.summary-card:nth-child(2) { animation-delay: 0.12s; }
+.summary-card:nth-child(3) { animation-delay: 0.19s; }
+.summary-card:nth-child(4) { animation-delay: 0.26s; }
+
+.widget { animation: staggerFadeIn 0.6s ease both; }
+#widget-a { animation-delay: 0.15s; }
+#widget-b { animation-delay: 0.25s; }
+#widget-c { animation-delay: 0.35s; }
+#widget-d { animation-delay: 0.45s; }
+
+/* Subtle hexagon canvas background */
+.main-container {
+  position: fixed; top: var(--header-height); left: 0; right: 0; bottom: var(--status-height);
+  overflow-y: auto; padding: var(--widget-gap);
+}
+.main-container::before {
+  content: ''; position: fixed;
+  top: var(--header-height); left: 0; right: 0; bottom: var(--status-height);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23DB0011' fill-opacity='0.015'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-7.5L27.99 34H28v2.31h-.01L17 42.65V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+
+.pulse-node-red { animation: pulseGlowRed 2s infinite; }
+.pulse-node-amber { animation: pulseGlowAmber 2s infinite; }
+.dash-animated { stroke-dasharray: 6 4; animation: dash 1s linear infinite; }
+
+/* Toast */
+.toast-container { position: fixed; top: 80px; right: 24px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--deep-navy); color: #fff; padding: 12px 16px; border-radius: var(--radius);
+  font-size: 13px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transform: translateX(120%);
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); max-width: 320px;
+}
+.toast.show { transform: translateX(0); }
+
+/* Toggle Switch */
+.toggle-switch { display: flex; background: var(--bg-canvas); border-radius: var(--radius); padding: 2px; gap: 2px; }
+.toggle-btn { padding: 4px 10px; border-radius: 3px; border: none; background: transparent; font-size: 11px; cursor: pointer; color: var(--text-secondary); }
+.toggle-btn.active { background: var(--surface); color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+/* Loading overlay */
+.loading-overlay { position: absolute; inset: 0; background: rgba(255,255,255,0.8); display: none; align-items: center; justify-content: center; z-index: 10; border-radius: var(--radius); }
+.loading-overlay.active { display: flex; }
+.spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--hsbc-red); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Network Graph */
+.network-graph { width: 100%; height: 100%; min-height: 260px; }
+.network-node { cursor: pointer; transition: all 0.2s ease; }
+.network-node:hover { filter: brightness(1.1); }
+.network-label { font-size: 11px; font-weight: 700; fill: #1A2B4A; text-anchor: middle; pointer-events: none; }
+.network-sublabel { font-size: 9px; fill: #555; text-anchor: middle; pointer-events: none; }
+
+/* Resource Pool Hexagon Nodes */
+.resource-pool-label { font-size: 9px; font-weight: 700; fill: #1A2B4A; text-anchor: middle; pointer-events: none; }
+.resource-pool-sublabel { font-size: 7px; fill: #555; text-anchor: middle; pointer-events: none; }
+.resource-pool-capacity { font-size: 8px; font-weight: 700; fill: #333; text-anchor: middle; pointer-events: none; }
+
+/* Burn Chart */
+.chart-container { width: 100%; height: 100%; min-height: 220px; position: relative; }
+.chart-svg { width: 100%; height: 100%; }
+.chart-axis { stroke: var(--border); stroke-width: 1; }
+.chart-grid { stroke: var(--border); stroke-width: 0.5; stroke-dasharray: 2 2; }
+.chart-area { fill: rgba(219,0,17,0.08); }
+.chart-line { fill: none; stroke-width: 2; stroke-linecap: round; }
+.chart-marker { cursor: pointer; }
+.chart-threshold { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 4 4; }
+.chart-healthy-band { fill: rgba(16,126,62,0.06); }
+
+.mini-cards { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; padding-bottom: 4px; }
+.mini-card { min-width: 120px; background: var(--bg-canvas); border-radius: var(--radius); padding: 8px 12px; font-size: 11px; border-left: 3px solid var(--border); }
+.mini-card.red { border-left-color: var(--error); }
+.mini-card.amber { border-left-color: var(--warning); }
+.mini-card.green { border-left-color: var(--success); }
+.mini-card.gray { border-left-color: #999; }
+.mini-card-title { font-weight: 600; margin-bottom: 2px; color: var(--text-primary); }
+.mini-card-value { color: var(--text-secondary); }
+
+/* Countdown Tower */
+.tower-container { display: flex; flex-direction: column; gap: 12px; max-height: 320px; overflow-y: auto; padding-top: 12px; position: relative; }
+.tower-now-line { position: relative; height: 2px; background: var(--hsbc-red); margin: 8px 0 4px; display: flex; align-items: center; }
+.tower-now-label { position: absolute; left: 0; top: -12px; background: var(--hsbc-red); color: #fff; font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 3px; white-space: nowrap; }
+.tower-market-group { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.tower-market-header { padding: 10px 14px; background: var(--bg-canvas); font-size: 12px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 8px; }
+.tower-market-header:hover { background: #e8ecf1; }
+.tower-market-header .arrow { font-size: 10px; color: var(--text-secondary); }
+.tower-gates-focus { display: flex; flex-direction: column; gap: 8px; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.tower-gate { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius); background: var(--bg-canvas); border-left: 3px solid var(--border); cursor: pointer; transition: all 0.15s ease; }
+.tower-back-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; margin-bottom: 12px; }
+.tower-back-btn:hover { background: var(--bg-canvas); }
+.tower-focus-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.tower-focus-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.tower-market-list { display: flex; flex-direction: column; gap: 8px; }
+.tower-gate:hover { background: #e8ecf1; }
+.tower-gate.red { border-left-color: var(--error); background: rgba(219,0,17,0.04); }
+.tower-gate.amber { border-left-color: var(--warning); background: rgba(232,168,56,0.06); }
+.tower-gate.green { border-left-color: var(--success); background: rgba(16,126,62,0.04); }
+.tower-gate.gray { border-left-color: #999; background: rgba(0,0,0,0.02); }
+.tower-gate.pulse-red { animation: pulseGlowRed 2s infinite; }
+.tower-gate.pulse-amber { animation: pulseGlowAmber 2s infinite; }
+.gate-date { font-size: 11px; font-weight: 600; color: var(--text-secondary); min-width: 60px; }
+.gate-info { flex: 1; }
+.gate-name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+.gate-detail { font-size: 11px; color: var(--text-secondary); }
+.gate-days { font-size: 13px; font-weight: 700; }
+.gate-days.red { color: var(--error); }
+.gate-days.amber { color: #9a6b15; }
+.gate-days.green { color: var(--success); }
+
+/* Forecast Gauge (Widget D) */
+.gauge-container { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.gauge-svg { width: 200px; height: 140px; }
+.gauge-needle { transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.gauge-value { font-size: 22px; font-weight: 700; fill: var(--text-primary); }
+.gauge-label { font-size: 10px; fill: var(--text-secondary); text-anchor: middle; }
+
+.overrun-bars { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.overrun-bar-row { display: flex; align-items: center; gap: 10px; }
+.overrun-bar-label { width: 80px; font-size: 11px; font-weight: 600; color: var(--text-primary); }
+.overrun-bar-track { flex: 1; height: 20px; background: var(--bg-canvas); border-radius: 10px; overflow: hidden; position: relative; }
+.overrun-bar-fill { height: 100%; border-radius: 10px; transition: width 0.6s cubic-bezier(0.16,1,0.3,1); min-width: 4px; }
+.overrun-bar-fill.green { background: var(--success); }
+.overrun-bar-fill.amber { background: var(--warning); }
+.overrun-bar-fill.red { background: var(--error); }
+.overrun-bar-value { width: 60px; text-align: right; font-size: 11px; font-weight: 600; }
+.overrun-sparkline { width: 40px; height: 20px; }
+
+/* ============================================
+   ONBOARDING / INPUT DOCUMENT MANAGER
+   Centered modal with HSBC brand styling
+   ============================================ */
+
+.manager-overlay {
+  position: fixed; inset: 0;
+  background: rgba(26, 43, 74, 0.65);
+  backdrop-filter: blur(8px);
+  z-index: 2500; opacity: 0; pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.manager-overlay.open { opacity: 1; pointer-events: auto; }
+
+.manager-panel {
+  position: fixed; top: 50%; left: 50%;
+  width: 920px; max-width: 96vw;
+  height: 90vh; max-height: 800px;
+  background: var(--surface);
+  z-index: 2501;
+  transform: translate(-50%, -50%) scale(0.92);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex; flex-direction: column;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+.manager-panel.open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+/* Onboarding Hero Header */
+.manager-hero {
+  background: var(--deep-navy);
+  color: #fff;
+  padding: 28px 36px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.manager-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-7.5L27.99 34H28v2.31h-.01L17 42.65V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.manager-hero-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  position: relative; z-index: 1;
+}
+.manager-hero-title {
+  font-size: 22px; font-weight: 700; letter-spacing: -0.3px;
+}
+.manager-hero-sub {
+  font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 6px; max-width: 520px; line-height: 1.5;
+}
+.manager-close {
+  background: rgba(255,255,255,0.1); border: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  font-size: 20px; cursor: pointer; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s ease;
+}
+.manager-close:hover { background: rgba(255,255,255,0.2); }
+
+/* Step Indicator */
+.manager-stepper {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 20px; position: relative; z-index: 1;
+}
+.step-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,0.5); cursor: pointer;
+  transition: color 0.2s ease; padding: 4px 0;
+}
+.step-item:hover { color: rgba(255,255,255,0.8); }
+.step-item.active { color: #fff; }
+.step-item.completed { color: rgba(255,255,255,0.8); }
+.step-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+.step-item.active .step-num { background: var(--hsbc-red); }
+.step-item.completed .step-num { background: var(--success); }
+.step-divider {
+  width: 20px; height: 1px; background: rgba(255,255,255,0.2);
+}
+
+/* Manager Tabs (pill style inside content) */
+.manager-tabs {
+  display: flex; gap: 8px; padding: 16px 36px 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.manager-tab {
+  padding: 8px 16px; font-size: 12px; font-weight: 600;
+  color: var(--text-secondary); cursor: pointer;
+  background: var(--bg-canvas); border: 1px solid var(--border);
+  border-radius: 20px; margin-bottom: 12px;
+  transition: all 0.2s ease;
+}
+.manager-tab.active {
+  background: var(--hsbc-red); border-color: var(--hsbc-red); color: #fff;
+  box-shadow: 0 2px 8px rgba(219,0,17,0.3);
+}
+.manager-tab:hover:not(.active) {
+  background: #e8ecf1; color: var(--text-primary);
+}
+
+.manager-content { flex: 1; overflow-y: auto; padding: 20px 36px; }
+
+/* Sim Form */
+.sim-form { background: var(--bg-canvas); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px; }
+.sim-form-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-secondary); margin-bottom: 14px; }
+.sim-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.sim-field { display: flex; flex-direction: column; gap: 5px; }
+.sim-field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.sim-field input, .sim-field select {
+  padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 13px; background: var(--surface); color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.sim-field input.dirty, .sim-field select.dirty { border-color: var(--info); box-shadow: 0 0 0 3px rgba(0,114,198,0.08); }
+.sim-field input:focus, .sim-field select:focus { outline: none; border-color: var(--info); box-shadow: 0 0 0 3px rgba(0,114,198,0.08); }
+
+.sim-actions { display: flex; gap: 10px; margin-top: 18px; }
+.sim-btn {
+  padding: 9px 18px; border-radius: var(--radius); font-size: 12px; font-weight: 600;
+  cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+.sim-btn:hover { background: var(--bg-canvas); transform: translateY(-1px); }
+.sim-btn.primary { background: var(--hsbc-red); border-color: var(--hsbc-red); color: #fff; }
+.sim-btn.primary:hover { background: #b8000e; box-shadow: 0 4px 12px rgba(219,0,17,0.25); }
+.sim-btn.info { background: var(--info); border-color: var(--info); color: #fff; }
+.sim-btn.info:hover { background: #005a9e; }
+
+.sim-result { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; background: #fafbfc; }
+.sim-result-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-secondary); margin-bottom: 10px; }
+.sim-result-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 13px; border-bottom: 1px solid var(--border); }
+.sim-result-row:last-child { border-bottom: none; }
+.sim-result-label { color: var(--text-secondary); }
+.sim-result-value { font-weight: 600; }
+.sim-result-value.green { color: var(--success); }
+.sim-result-value.amber { color: var(--warning); }
+.sim-result-value.red { color: var(--error); }
+
+.sim-preview { margin-top: 14px; padding: 14px; background: var(--surface); border-radius: var(--radius); border-left: 3px solid var(--info); }
+.sim-preview-title { font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+.sim-preview-text { font-size: 12px; color: var(--text-primary); line-height: 1.5; }
+
+/* Onboarding Footer CTA */
+.manager-footer {
+  padding: 16px 36px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--bg-canvas);
+}
+.manager-footer-left { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-secondary); }
+.manager-footer-left input[type="checkbox"] { accent-color: var(--hsbc-red); cursor: pointer; }
+.btn-launch {
+  background: var(--hsbc-red); color: #fff; border: none;
+  padding: 12px 32px; border-radius: 6px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 14px rgba(219,0,17,0.3);
+}
+.btn-launch:hover {
+  background: #b8000e; transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(219,0,17,0.35);
+}
+.btn-skip {
+  background: none; border: none; color: var(--text-secondary);
+  font-size: 12px; cursor: pointer; text-decoration: underline;
+  transition: color 0.2s ease;
+}
+.btn-skip:hover { color: var(--text-primary); }
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .widgets-grid { grid-template-columns: 1fr; }
+  .summary-row { grid-template-columns: repeat(2, 1fr); height: auto; }
+  .detail-panel { width: 400px; }
+  .manager-panel { width: 96vw; max-height: 92vh; }
+}
+@media (max-width: 768px) {
+  .header-center { display: none; }
+  .summary-row { grid-template-columns: 1fr; }
+  .detail-panel { width: 100%; }
+  .manager-panel { width: 100%; height: 100%; max-height: 100vh; border-radius: 0; }
+  .manager-hero { padding: 20px 20px 16px; }
+  .manager-hero-title { font-size: 18px; }
+  .manager-tabs { padding: 12px 20px 0; flex-wrap: wrap; }
+  .manager-content { padding: 16px 20px; }
+  .manager-footer { padding: 12px 20px; flex-direction: column; gap: 12px; }
+  .sim-form-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   FANCY INPUT DOCUMENT LIST
+   ============================================ */
+
+.doc-list { margin-top: 20px; }
+.doc-list-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.doc-list-header svg {
+  width: 18px; height: 18px; color: var(--hsbc-red);
+}
+.doc-list-title {
+  font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--text-primary);
+}
+.doc-list-count {
+  font-size: 11px; font-weight: 600; color: var(--text-secondary);
+  background: var(--bg-canvas); padding: 2px 8px; border-radius: 10px;
+}
+
+.doc-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.doc-item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+
+.doc-item-header {
+  padding: 14px 18px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface);
+  transition: background 0.2s ease;
+  border-left: 3px solid transparent;
+}
+.doc-item-header:hover { background: #f8f9fb; }
+.doc-item-header.open { border-left-color: var(--hsbc-red); background: #fdf5f5; }
+
+.doc-icon-wrap {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.doc-icon-wrap svg { width: 16px; height: 16px; }
+.doc-icon-wrap.matrix { background: rgba(0,114,198,0.08); color: var(--info); }
+.doc-icon-wrap.tracker { background: rgba(16,126,62,0.08); color: var(--success); }
+.doc-icon-wrap.ticket { background: rgba(232,168,56,0.10); color: #9a6b15; }
+.doc-icon-wrap.resource { background: rgba(26,43,74,0.08); color: var(--deep-navy); }
+.doc-icon-wrap.financial { background: rgba(0,114,198,0.08); color: var(--info); }
+.doc-icon-wrap.checklist { background: rgba(16,126,62,0.08); color: var(--success); }
+.doc-icon-wrap.contract { background: rgba(219,0,17,0.06); color: var(--hsbc-red); }
+
+.doc-item-name { flex: 1; }
+.doc-item-source {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+  padding: 3px 8px; border-radius: 4px;
+}
+.doc-arrow {
+  font-size: 10px; color: var(--text-secondary);
+  transition: transform 0.25s ease;
+}
+.doc-item-header.open .doc-arrow { transform: rotate(90deg); }
+
+.doc-item-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.16,1,0.3,1), padding 0.35s ease;
+  background: var(--surface);
+  border-top: 1px solid transparent;
+}
+.doc-item-body.open {
+  max-height: 300px;
+  padding: 16px 18px 18px 62px;
+  border-top-color: var(--border);
+}
+
+.doc-body-desc {
+  font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+  margin-bottom: 12px;
+}
+.doc-body-fields-title {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.6px;
+  color: var(--text-secondary); margin-bottom: 6px;
+}
+.doc-body-fields {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.doc-body-field-tag {
+  font-size: 11px; font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+  padding: 4px 10px; border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+/* Print */
+@media print {
+  .header, .status-bar, .detail-panel, .manager-panel, .manager-overlay, .overlay-backdrop, .toast-container { display: none !important; }
+  .main-container { position: static; overflow: visible; }
+  body { background: #fff; }
+  .widget { box-shadow: none; border: 1px solid var(--border); page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div id="tooltip" class="tooltip"></div>
+<div id="toast-container" class="toast-container"></div>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo-icon">
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M20 2L36 11V29L20 38L4 29V11L20 2Z" fill="#DB0011"/>
+        <path d="M20 8L30 14V26L20 32L10 26V14L20 8Z" fill="white"/>
+        <text x="20" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#DB0011">HS</text>
+      </svg>
+    </div>
+    <div class="header-title">Cross-Market Risk Intelligence</div>
+  </div>
+  <div class="header-center">
+    <select id="filter-market" class="select-styled">
+      <option value="all">All Markets</option>
+      <option value="Philippines">Philippines</option>
+      <option value="Vietnam">Vietnam</option>
+      <option value="Indonesia">Indonesia</option>
+      <option value="ASP">ASP</option>
+      <option value="HK">HK</option>
+      <option value="India">India</option>
+      <option value="China">China</option>
+    </select>
+    <select id="filter-type" class="select-styled">
+      <option value="all">All Project Types</option>
+      <option value="App Demise">App Demise</option>
+      <option value="Tier 1 Uplift">Tier 1 Uplift</option>
+    </select>
+  </div>
+  <div class="header-right">
+    <div class="demo-toggle">
+      <label for="demo-mode">Demo Mode</label>
+      <input type="checkbox" id="demo-mode">
+    </div>
+    <button id="btn-refresh" class="btn-header">↻ Refresh</button>
+    <button id="btn-export" class="btn-header primary">⬇ Export</button>
+    <button id="btn-input-docs" class="btn-header info">📄 Input Docs</button>
+    <div class="alert-bell" id="alert-bell">
+      🔔
+      <span class="badge" id="alert-badge">3</span>
+    </div>
+    <div class="user-pill">
+      <div class="user-avatar">J</div>
+      <span>Jack</span>
+    </div>
+  </div>
+</header>
+
+<!-- Main Container -->
+<div class="main-container">
+
+  <!-- Executive Summary Cards -->
+  <div class="summary-row" id="summary-row">
+    <div class="summary-card amber" data-filter="markets">
+      <div class="summary-label">Markets at Risk</div>
+      <div class="summary-value"><span id="summary-markets">3/7</span> <span class="rag">🟡</span></div>
+    </div>
+    <div class="summary-card amber" data-filter="budget">
+      <div class="summary-label">Budget at Risk</div>
+      <div class="summary-value"><span id="summary-budget">$1.05M</span> <span class="rag">🟡</span></div>
+    </div>
+    <div class="summary-card red" data-filter="gates">
+      <div class="summary-label">Hard Gates Breached</div>
+      <div class="summary-value"><span id="summary-gates">1</span> <span class="rag">🔴</span></div>
+    </div>
+    <div class="summary-card amber" data-filter="overrun">
+      <div class="summary-label">Forecasted Overruns</div>
+      <div class="summary-value"><span id="summary-overrun">1</span> <span class="rag">🟡</span></div>
+    </div>
+  </div>
+
+  <!-- Widgets Grid -->
+  <div class="widgets-grid">
+
+    <!-- Widget A: Cross-Market Dependency & Resource Contention Map -->
+    <div class="widget" id="widget-a">
+      <div class="widget-header">
+        <div>
+          <div class="widget-title">Cross-Market Dependency &amp; Resource Contention Map</div>
+          <div class="widget-meta">RISK-CMC-001 — Milestone Cascade + Resource Bottleneck Risk</div>
+        </div>
+        <div class="widget-controls">
+          <span class="widget-badge badge-red" id="badge-a">1 Critical</span>
+          <div class="toggle-switch">
+            <button class="toggle-btn active" id="toggle-critical">All</button>
+            <button class="toggle-btn" id="toggle-critical-only">Critical Path</button>
+          </div>
+          <button class="btn-header" id="btn-reset-zoom" title="Reset Zoom" style="padding:4px 8px;font-size:11px">⟲ Reset</button>
+        </div>
+      </div>
+      <div id="alert-banner-a" class="alert-banner red">
+        🔴 CASCADING RESOURCE BOTTLENECK: India M3 consuming SRE Team (APAC) for 5 days. HK M4 and Vietnam M3 both queued for same SRE Team. If India delay extends, 2-market cascade + 1-market stall.
+      </div>
+      <div class="widget-body">
+        <div class="loading-overlay" id="loading-a"><div class="spinner"></div></div>
+        <svg id="network-graph" class="network-graph" viewBox="0 0 500 320" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="widget-footer">
+        <span>● Market &nbsp;|&nbsp; ⬡ Resource Pool &nbsp;|&nbsp; → Milestone Dep &nbsp;|&nbsp; ⇢ Resource Contention &nbsp;|&nbsp; ⚡ &gt;90% Capacity</span>
+        <span id="scan-a">Last Scan: 06:00 UTC &nbsp;|&nbsp; <span style="color:var(--text-secondary)">Shift + Wheel to zoom</span></span>
+      </div>
+    </div>
+
+    <!-- Widget B: Financial Burn vs Velocity -->
+    <div class="widget" id="widget-b">
+      <div class="widget-header">
+        <div>
+          <div class="widget-title">Financial Burn vs. Velocity</div>
+          <div class="widget-meta">RISK-BVM-002 — Burn Mismatch Detection</div>
+        </div>
+        <div class="widget-controls">
+          <span class="widget-badge badge-amber" id="badge-b">1 Alert</span>
+          <div class="toggle-switch">
+            <button class="toggle-btn active" id="toggle-pct">% Only</button>
+            <button class="toggle-btn" id="toggle-val">$ Value</button>
+          </div>
+        </div>
+      </div>
+      <div id="alert-banner-b" class="alert-banner amber">
+        🟡 Vietnam burn rate 52% with 28% completion — exceeds both thresholds
+      </div>
+      <div class="widget-body">
+        <div class="loading-overlay" id="loading-b"><div class="spinner"></div></div>
+        <div class="chart-container">
+          <svg id="burn-chart" class="chart-svg" viewBox="0 0 500 260" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+      <div class="widget-footer">
+        <span>Baseline: Philippines $11K/milestone</span>
+        <span id="scan-b">Last Scan: Mon 08:00 UTC</span>
+      </div>
+      <div class="mini-cards" id="mini-cards-b"></div>
+    </div>
+
+    <!-- Widget C: Hard Gate Countdown Tower -->
+    <div class="widget" id="widget-c">
+      <div class="widget-header">
+        <div>
+          <div class="widget-title">Hard Gate Countdown Tower</div>
+          <div class="widget-meta">RISK-HGB-003 — Gate Breach Monitoring</div>
+        </div>
+        <div class="widget-controls">
+          <span class="widget-badge badge-red" id="badge-c">1 Critical</span>
+          <select id="filter-gate-type" class="select-styled" style="color:#333; background:#f5f7fa; border-color:#e0e0e0;">
+            <option value="all">Both</option>
+            <option value="App Demise">App Demise</option>
+            <option value="Tier 1 Uplift">Tier 1 Uplift</option>
+          </select>
+        </div>
+      </div>
+      <div class="widget-body">
+        <div class="loading-overlay" id="loading-c"><div class="spinner"></div></div>
+        <div class="tower-container" id="tower-container"></div>
+      </div>
+      <div class="widget-footer">
+        <span>Next 48h Critical Gates: <strong id="next-48h">0</strong></span>
+        <div class="toggle-switch">
+          <button class="toggle-btn active" id="sort-date">By Date</button>
+          <button class="toggle-btn" id="sort-sev">By Severity</button>
+          <button class="toggle-btn" id="sort-market">By Market</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Widget D: Forecasted Cost Overrun Gauge -->
+    <div class="widget" id="widget-d">
+      <div class="widget-header">
+        <div>
+          <div class="widget-title">Forecasted Cost Overrun Gauge</div>
+          <div class="widget-meta">RISK-FCC-004 — Linear Cost Projection</div>
+        </div>
+        <div class="widget-controls">
+          <span class="widget-badge badge-amber" id="badge-d">1 Warning</span>
+          <div class="toggle-switch">
+            <button class="toggle-btn active" id="toggle-overrun-pct">Overrun %</button>
+            <button class="toggle-btn" id="toggle-forecast-cost">Forecast $</button>
+          </div>
+        </div>
+      </div>
+      <div id="alert-banner-d" class="alert-banner amber">
+        🟡 ASP linear forecast $800K vs $650K budget — 23% overrun projected
+      </div>
+      <div class="widget-body">
+        <div class="loading-overlay" id="loading-d"><div class="spinner"></div></div>
+        <div class="gauge-container">
+          <svg id="forecast-gauge" class="gauge-svg" viewBox="0 0 200 140" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="overrun-bars" id="overrun-bars"></div>
+        </div>
+      </div>
+      <div class="widget-footer">
+        <span>Auto-Renewal Threshold: T+30 days</span>
+        <span id="scan-d">Last Scan: Mon 08:00 UTC</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <span>Last Updated: <strong id="last-updated">2026-06-02 06:00 UTC</strong> &nbsp;|&nbsp; Next Auto-Scan: <strong id="next-scan">06:00 UTC</strong></span>
+  <div class="status-sources">
+    <div class="source-item"><div class="source-dot"></div>Jira</div>
+    <div class="source-item"><div class="source-dot"></div>Clarity</div>
+    <div class="source-item"><div class="source-dot"></div>ServiceNow</div>
+    <div class="source-item"><div class="source-dot"></div>Confluence</div>
+  </div>
+</div>
+
+<!-- Overlay Backdrops -->
+<div class="overlay-backdrop" id="overlay-backdrop"></div>
+<div class="manager-overlay" id="manager-overlay"></div>
+
+<!-- Risk Alert Detail Panel -->
+<div class="detail-panel" id="detail-panel">
+  <div class="panel-header">
+    <div class="panel-header-info">
+      <div class="panel-alert-id" id="panel-alert-id">RISK-CMC-001</div>
+      <div class="panel-alert-title" id="panel-alert-title">Cross-Market Milestone Cascade</div>
+      <div class="severity-badge severity-red" id="panel-severity">🔴 Critical</div>
+    </div>
+    <button class="panel-close" id="panel-close">&times;</button>
+  </div>
+  <div class="panel-tabs" id="panel-tabs">
+    <button class="panel-tab active" data-tab="l1">L1 Execution</button>
+    <button class="panel-tab" data-tab="l2">L2 Control</button>
+    <button class="panel-tab" data-tab="l3">L3 Value</button>
+    <button class="panel-tab" data-tab="l4">L4 Executive</button>
+  </div>
+  <div class="panel-content" id="panel-content"></div>
+  <div class="panel-footer">
+    <button class="btn" id="btn-download">⬇ Download Evidence</button>
+    <button class="btn" id="btn-notify">📧 Notify Owner</button>
+    <button class="btn primary" id="btn-escalate">⬆ Escalate</button>
+  </div>
+</div>
+
+<!-- Market Personnel Panel -->
+<div class="market-panel-overlay" id="market-panel-overlay"></div>
+<div class="market-panel" id="market-panel">
+  <div class="market-panel-header">
+    <div>
+      <div class="market-panel-title" id="mp-title">Market Personnel</div>
+      <div class="market-panel-sub" id="mp-sub">HSBC Software Company — Team Overview</div>
+    </div>
+    <button class="market-panel-close" id="market-panel-close">&times;</button>
+  </div>
+  <div class="market-panel-content" id="market-panel-content"></div>
+  <div class="market-panel-footer">
+    <button class="btn" id="mp-close-btn">Close</button>
+  </div>
+</div>
+
+<!-- Input Document Manager Panel — Onboarding Modal -->
+<div class="manager-panel" id="manager-panel">
+  <!-- Hero Header with Stepper -->
+  <div class="manager-hero">
+    <div class="manager-hero-top">
+      <div>
+        <div class="manager-hero-title">📄 Input Document Onboarding</div>
+        <div class="manager-hero-sub">Review the 4 Use Case input documents, simulate data, then launch the Cross-Market Risk Intelligence Dashboard.</div>
+      </div>
+      <button class="manager-close" id="manager-close">&times;</button>
+    </div>
+    <div class="manager-stepper" id="manager-stepper">
+      <div class="step-item active" data-step="1" onclick="goToStep('cmc')">
+        <span class="step-num">1</span><span>CMC-001</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-item" data-step="2" onclick="goToStep('bvm')">
+        <span class="step-num">2</span><span>BVM-002</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-item" data-step="3" onclick="goToStep('hgb')">
+        <span class="step-num">3</span><span>HGB-003</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-item" data-step="4" onclick="goToStep('fcc')">
+        <span class="step-num">4</span><span>FCC-004</span>
+      </div>
+    </div>
+  </div>
+  <!-- UC Tabs -->
+  <div class="manager-tabs" id="manager-tabs">
+    <button class="manager-tab active" data-uc="cmc">CMC-001 — Milestone Cascade</button>
+    <button class="manager-tab" data-uc="bvm">BVM-002 — Burn Mismatch</button>
+    <button class="manager-tab" data-uc="hgb">HGB-003 — Hard Gate</button>
+    <button class="manager-tab" data-uc="fcc">FCC-004 — Cost Overrun</button>
+  </div>
+  <!-- Dynamic Content -->
+  <div class="manager-content" id="manager-content">
+    <!-- Dynamic content per tab -->
+  </div>
+  <!-- Footer CTA -->
+  <div class="manager-footer">
+    <div class="manager-footer-left">
+      <input type="checkbox" id="skip-onboarding-check">
+      <label for="skip-onboarding-check">Don't show again</label>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <button class="btn-skip" onclick="closeManager()">Skip for now</button>
+      <button class="btn-launch" onclick="launchDashboard()">
+        <span>▶</span> Launch Dashboard
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================
+   CROSS-MARKET RISK INTELLIGENCE DASHBOARD
+   Document-Driven JavaScript Application
+   ============================================ */
+
+function $(sel) { return document.querySelector(sel); }
+function $$(sel) { return document.querySelectorAll(sel); }
+function formatCurrency(n) { return '$' + Math.round(n).toLocaleString(); }
+function formatPct(n) { return Math.round(n) + '%'; }
+function daysBetween(d1, d2) {
+  const a = new Date(d1), b = new Date(d2);
+  return Math.round((b - a) / (86400000));
+}
+
+// ============================================
+// HSBC SOFTWARE COMPANY — PERSONNEL REGISTRY
+// ============================================
+const PERSONNEL = {
+  Vietnam: {
+    techLeads: [
+      { name: 'Alex Chen', projects: [{ name: 'VN-AppDemise-2026', type: 'App Demise' }] }
+    ],
+    pms: [
+      { name: 'Sarah Wong', projects: [{ name: 'VN-AppDemise-2026', type: 'App Demise' }] }
+    ]
+  },
+  Indonesia: {
+    techLeads: [
+      { name: 'Budi Santoso', projects: [{ name: 'ID-AppDemise-2026', type: 'App Demise' }] }
+    ],
+    pms: [
+      { name: 'Dewi Kusuma', projects: [{ name: 'ID-AppDemise-2026', type: 'App Demise' }] }
+    ]
+  },
+  ASP: {
+    techLeads: [
+      { name: 'Raj Patel', projects: [{ name: 'ASP-Tier1Uplift-2026', type: 'Tier 1 Uplift' }] },
+      { name: 'James Lee', projects: [{ name: 'ASP-AppDemise-2026', type: 'App Demise' }] }
+    ],
+    pms: [
+      { name: 'Emily Tan', projects: [
+        { name: 'ASP-Tier1Uplift-2026', type: 'Tier 1 Uplift' },
+        { name: 'ASP-AppDemise-2026', type: 'App Demise' }
+      ]}
+    ]
+  },
+  HK: {
+    techLeads: [
+      { name: 'Michael Cheng', projects: [{ name: 'HK-AppDemise-2026', type: 'App Demise' }] }
+    ],
+    pms: [
+      { name: 'Anna Liu', projects: [{ name: 'HK-AppDemise-2026', type: 'App Demise' }] }
+    ]
+  },
+  India: {
+    techLeads: [
+      { name: 'Arun Sharma', projects: [{ name: 'IN-Tier1Uplift-2026', type: 'Tier 1 Uplift' }] },
+      { name: 'Priya Nair', projects: [{ name: 'IN-AppDemise-2026', type: 'App Demise' }] }
+    ],
+    pms: [
+      { name: 'Vikram Rao', projects: [
+        { name: 'IN-Tier1Uplift-2026', type: 'Tier 1 Uplift' },
+        { name: 'IN-AppDemise-2026', type: 'App Demise' }
+      ]}
+    ]
+  },
+  China: {
+    techLeads: [
+      { name: 'Wei Zhang', projects: [{ name: 'CN-Tier1Uplift-2026', type: 'Tier 1 Uplift' }] }
+    ],
+    pms: [
+      { name: 'Li Wang', projects: [{ name: 'CN-Tier1Uplift-2026', type: 'Tier 1 Uplift' }] }
+    ]
+  }
+};
+
+function showToast(message) {
+  const container = $('#toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  container.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add('show'));
+  setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 3000);
+}
+
+function setTooltip(el, text) {
+  el.addEventListener('mouseenter', (e) => {
+    const tt = $('#tooltip');
+    tt.textContent = text;
+    tt.classList.add('visible');
+    tt.style.left = (e.clientX + 12) + 'px';
+    tt.style.top = (e.clientY + 12) + 'px';
+  });
+  el.addEventListener('mousemove', (e) => {
+    const tt = $('#tooltip');
+    tt.style.left = (e.clientX + 12) + 'px';
+    tt.style.top = (e.clientY + 12) + 'px';
+  });
+  el.addEventListener('mouseleave', () => {
+    $('#tooltip').classList.remove('visible');
+  });
+}
+
+// ============================================
+// STATE
+// ============================================
+const state = {
+  marketFilter: 'all',
+  typeFilter: 'all',
+  activeAlert: null,
+  demoMode: false,
+  demoInterval: null,
+  showCriticalOnly: false,
+  showDollarValue: false,
+  showForecastCost: false,
+  gateFilter: 'all',
+  gateSort: 'date',
+  towerFocusedMarket: null,
+  svgZoom: 1,
+  svgPanX: 0,
+  svgPanY: 0,
+  resolvedAlerts: new Set(),
+  // Simulated input documents (mutable by Input Doc Manager)
+  simDocs: {},
+  // Derived dashboard state
+  alerts: [],
+  markets: [],
+  gates: [],
+  burnSeries: {},
+  forecastData: [],
+  networkNodes: [],
+  networkDeps: []
+};
+
+// ============================================
+// DEFAULT MOCK DATA (initial seed)
+// ============================================
+function getDefaultSimDocs() {
+  const today = '2026-06-02';
+  return {
+    cmc: {
+      upstreamMarket: 'India',
+      upstreamStatus: 'Delayed',
+      upstreamDelayDays: 5,
+      downstreamMarket: 'HK',
+      downstreamExpectedDelivery: '2026-11-15',
+      downstreamLastUpdated: '2026-05-28',
+      downstreamRag: 'Green'
+    },
+    bvm: {
+      market: 'Vietnam',
+      approvedBudget: 400000,
+      currentSpend: 208000,
+      monthlyBurnRate: 42000,
+      plannedCompletion: 45,
+      actualCompletion: 28,
+      baselineCostPerMilestone: 11000
+    },
+    hgb: {
+      market: 'Indonesia',
+      projectType: 'App Demise',
+      expectedDelivery: '2026-10-31',
+      itsaNfrCreated: false,
+      itsaNfrDate: '',
+      cqSubmitted: false,
+      cqDate: '',
+      ilmStatus: 'Pending',
+      currentDate: today
+    },
+    fcc: {
+      market: 'ASP',
+      approvedBudget: 650000,
+      currentSpend: 280000,
+      milestoneCompletion: 35,
+      expectedDelivery: '2026-09-15',
+      originalExpectedDelivery: '2026-08-04',
+      monthlyBurnRate: 35000,
+      vendorExtensionPenalty: 15000,
+      autoRenewalTriggerDays: 30
+    }
+  };
+}
+
+// ============================================
+// INPUT DOCUMENTS CATALOG
+// ============================================
+const INPUT_DOCS = {
+  cmc: {
+    name: 'Cross-Market Milestone Cascade + Resource Contention',
+    docs: [
+      { name: 'Dependency Matrix', desc: 'Cross-market upstream/downstream milestone mapping (e.g., India M3 → HK M4)' },
+      { name: 'Milestone Tracker', desc: 'Per-market milestone planned start/delivery dates vs. actual status' },
+      { name: 'Jira Epic Status', desc: 'Epic-level progress, velocity, and blocked flags per market' },
+      { name: 'Resource Allocation Register', desc: 'Shared resource pool capacity (FTE/slots) and current market assignments' },
+      { name: 'Resource Queue', desc: 'Waiting markets, queue positions, and estimated wait days for contested resources' }
+    ]
+  },
+  bvm: {
+    name: 'Budget Burn vs. Velocity Mismatch',
+    docs: [
+      { name: 'Apptio / Clarity', desc: 'Monthly budget burn rate and cost center allocation per project' },
+      { name: 'GPDM', desc: 'Resource allocation by role and market (FTE hours logged)' },
+      { name: 'Jira Epic/Story', desc: 'Original estimate hours vs. actual logged hours per deliverable' },
+      { name: 'Demise Monitoring List', desc: 'Approved project budget (Estimated Cost USD) and delivery baseline' }
+    ]
+  },
+  hgb: {
+    name: 'Hard Gate Deadline Breach',
+    docs: [
+      { name: 'ServiceNow', desc: 'ITSA NFR ticket creation date, status, and SNOW "Retired" flag' },
+      { name: 'SLM RMS', desc: 'Capability Questionnaire submission status and approval chain progress' },
+      { name: 'App Demise 10-Milestone Checklist', desc: 'Hard gate deadlines (M4 ILM, M5 SOX, M8 ITSA) and current gate status' },
+      { name: 'Tier 1 Uplift DCP Tracker', desc: 'RTO/RPO validation dates, DR Role Swap schedule, and resilience checkpoints' }
+    ]
+  },
+  fcc: {
+    name: 'Forecasted Cost Overrun',
+    docs: [
+      { name: 'Demise Monitoring List', desc: 'Approved budget and Expected Delivery Date per project' },
+      { name: 'Apptio / Clarity', desc: 'Current spend and run-rate cost projection' },
+      { name: 'Jira', desc: 'Milestone completion percentage for linear forecast calculation' },
+      { name: 'Vendor Contracts', desc: 'Extension penalties, auto-renewal clauses, and early termination fees' }
+    ]
+  }
+};
+
+// ============================================
+// ALERT TEMPLATES (L1-L4 per UC)
+// ============================================
+const ALERT_TEMPLATES = {
+  CMC: (data) => ({
+    id: 'RISK-CMC-001',
+    type: 'CMC',
+    severity: data.severity,
+    title: 'Cross-Market Milestone Cascade + Resource Bottleneck',
+    market: data.downstreamMarket,
+    widget: 'A',
+    l1: {
+      summary: `${data.upstreamMarket} M3 delayed +${data.upstreamDelayDays} days, consuming SRE Team (APAC) for ${data.upstreamDelayDays} days. ${data.downstreamMarket} M4 and Vietnam M3 both queued for same SRE Team.`,
+      impact: `If ${data.upstreamMarket} delay extends, 2-market cascade (HK, ASP) + 1-market stall (Vietnam) projected.`,
+      evidence: `Dependency Matrix: ${data.upstreamMarket} status=${data.upstreamStatus}; Resource Contention Map: SRE Team 8/10 FTE at 80% with 2 queued markets; ${data.downstreamMarket} last updated ${data.downstreamLastUpdated}, RAG=${data.downstreamRag}.`
+    },
+    l2: {
+      summary: `${data.downstreamMarket} T-90 compressed. SRE Team bottleneck blocks parallel start. Architecture Review Board also at 67% (2/3 slots).`,
+      owner: `${data.downstreamMarket} Delivery Lead`,
+      action: 'Confirm parallel start feasibility or request SRE Team surge capacity within 24h.'
+    },
+    l3: {
+      summary: `Value at Risk: $45K (${data.downstreamMarket} delay) + $120K (ASP cascade) + $35K (SRE surge). Total exposure $200K.`,
+      roi: 'Every $1 spent on India M3 recovery + SRE surge saves $4.0 downstream.'
+    },
+    l4: {
+      summary: `Single market delay + shared resource bottleneck threatens 3-market impact. CTO Forum escalation required.`,
+      recommendation: 'Escalate to Programme Director for SRE surge budget and CTO Forum resource reallocation.'
+    }
+  }),
+  BVM: (data) => ({
+    id: 'RISK-BVM-002',
+    type: 'BVM',
+    severity: data.severity,
+    title: 'Financial Burn vs. Velocity Mismatch',
+    market: data.market,
+    widget: 'B',
+    l1: {
+      summary: `${data.market}: ${Math.round(data.burnPct)}% budget, ${Math.round(data.actualCompletion)}% completion. Cost per milestone $${Math.round(data.costPerMilestone).toLocaleString()} vs $${data.baselineCostPerMilestone.toLocaleString()} baseline.`,
+      impact: `Projected overspend of $${Math.round(data.forecastOverrun).toLocaleString()} if velocity does not improve.`,
+      evidence: `Current spend $${data.currentSpend.toLocaleString()}; Completion ${data.actualCompletion}%; Baseline $${data.baselineCostPerMilestone.toLocaleString()}/milestone.`
+    },
+    l2: {
+      summary: `Parallel Run unplanned, 3 extra Sprints. Action: Freeze scope or request $45K.`,
+      owner: `${data.market} Delivery Lead`,
+      action: 'Root-cause analysis on estimation accuracy; re-baseline sprint capacity.'
+    },
+    l3: {
+      summary: `Cost Avoidance target $120K at risk. ROI flipping negative.`,
+      roi: 'Re-baselining now saves estimated $120K vs. reactive rescue at T-30.'
+    },
+    l4: {
+      summary: `${data.market} approaching cost-performance threshold. Recommend reclassification.`,
+      recommendation: 'Request PMO review of resourcing model and vendor rates.'
+    }
+  }),
+  HGB: (data) => ({
+    id: 'RISK-HGB-003',
+    type: 'HGB',
+    severity: data.severity,
+    title: 'Hard Gate Breach — ' + data.market + ' ' + data.gateName,
+    market: data.market,
+    widget: 'C',
+    l1: {
+      summary: `T-${data.daysToDelivery} TRIGGERED: ${data.market} ${data.gateName} not cleared. ${data.evidenceSummary}.`,
+      impact: `Gate at risk; downstream milestones may slip.`,
+      evidence: `App Demise Checklist: ${data.gateName} expected ${data.expectedDelivery}, status=${data.gateStatus}.`
+    },
+    l2: {
+      summary: `Escalation to Rita/Maite within 24h. Jira to Red RAG. Unbudgeted: $30K.`,
+      owner: `${data.market} Delivery Lead`,
+      action: 'Assign delegate and submit evidence within 48h.'
+    },
+    l3: {
+      summary: `SOX fine exposure $200K. License leakage $15K/month.`,
+      roi: 'Expediting evidence now prevents rebooking penalty.'
+    },
+    l4: {
+      summary: `FY26 target at risk. GCIO metric impact. Recommend CTO Forum escalation.`,
+      recommendation: data.severity === 'red' ? `Notify ${data.market} Country CFO and request compliance waiver.` : `Monitor at L2; no executive action required if resolved within 48h.`
+    }
+  }),
+  FCC: (data) => ({
+    id: 'RISK-FCC-004',
+    type: 'FCC',
+    severity: data.severity,
+    title: 'Forecasted Cost Overrun — ' + data.market,
+    market: data.market,
+    widget: 'D',
+    l1: {
+      summary: `${data.market}: ${Math.round(data.milestoneCompletion)}% complete, $${(data.currentSpend/1000).toFixed(0)}K spent. Linear forecast $${(data.forecastTotal/1000).toFixed(0)}K vs $${(data.approvedBudget/1000).toFixed(0)}K budget.`,
+      impact: `Forecasted ${Math.round(data.overrunPct)}% overrun. Vendor auto-renewal risk in T+${data.autoRenewalTriggerDays} days.`,
+      evidence: `Current spend $${data.currentSpend.toLocaleString()}; Completion ${data.milestoneCompletion}%; Linear forecast $${Math.round(data.forecastTotal).toLocaleString()}.`
+    },
+    l2: {
+      summary: `Delivery slipped ${Math.abs(data.slipWeeks)} weeks. License/support $${(data.monthlyBurnRate/1000).toFixed(0)}K/week continues. Action: Accelerate, renegotiate, or revise budget.`,
+      owner: `${data.market} Delivery Lead`,
+      action: 'Renegotiate vendor terms or accelerate M3-M4 parallel track.'
+    },
+    l3: {
+      summary: `Simplification target compromised. Annual savings eroded by $10K/month delay.`,
+      roi: 'Approving $45K acceleration budget now prevents $150K vendor extension.'
+    },
+    l4: {
+      summary: `Forecasted ${Math.round(data.overrunPct)}% overrun. Options: Approve extension, reduce scope, or partial demise. Decision required before auto-renewal lock-in.`,
+      recommendation: 'Request CFO approval for accelerated track or scope reduction.'
+    }
+  })
+};
+
+// ============================================
+// TRIGGER ENGINE
+// ============================================
+function runTriggers(docs) {
+  const alerts = [];
+  const today = new Date('2026-06-02');
+
+  // --- UC1: CMC ---
+  const cmc = docs.cmc;
+  if (cmc) {
+    const upstreamBlocked = cmc.upstreamStatus === 'Blocked' || cmc.upstreamStatus === 'Delayed';
+    const downstreamNotUpdated = daysBetween(cmc.downstreamLastUpdated, '2026-06-02') > 2;
+    const downstreamGreen = cmc.downstreamRag === 'Green';
+    const daysToDelivery = daysBetween('2026-06-02', cmc.downstreamExpectedDelivery);
+    if (upstreamBlocked && downstreamNotUpdated && downstreamGreen) {
+      alerts.push(ALERT_TEMPLATES.CMC({
+        ...cmc,
+        severity: daysToDelivery < 30 ? 'red' : 'amber',
+        daysToDelivery
+      }));
+    }
+  }
+
+  // --- UC2: BVM ---
+  const bvm = docs.bvm;
+  if (bvm) {
+    const burnPct = (bvm.currentSpend / bvm.approvedBudget) * 100;
+    const costPerMilestone = bvm.actualCompletion > 0 ? (bvm.currentSpend / (bvm.actualCompletion / 100)) / 10 : 0;
+    const baselineDeviation = bvm.baselineCostPerMilestone > 0 ? ((costPerMilestone - bvm.baselineCostPerMilestone) / bvm.baselineCostPerMilestone) * 100 : 0;
+    const condA = burnPct > 50 && bvm.actualCompletion < 30;
+    const condB = baselineDeviation > 40;
+    if (condA || condB) {
+      const forecastOverrun = (bvm.currentSpend / Math.max(bvm.actualCompletion, 1) * 100) - bvm.approvedBudget;
+      alerts.push(ALERT_TEMPLATES.BVM({
+        ...bvm,
+        burnPct,
+        costPerMilestone,
+        baselineDeviation,
+        condA,
+        condB,
+        severity: (condA && condB) ? 'red' : 'amber',
+        forecastOverrun: Math.max(0, forecastOverrun)
+      }));
+    }
+  }
+
+  // --- UC3: HGB ---
+  const hgb = docs.hgb;
+  if (hgb) {
+    const daysToDelivery = daysBetween(hgb.currentDate || '2026-06-02', hgb.expectedDelivery);
+    const triggerPoints = [60, 45, 30, 14, 7];
+    const triggered = triggerPoints.filter(t => daysToDelivery <= t);
+    const maxTrigger = triggered.length > 0 ? Math.max(...triggered) : null;
+
+    if (maxTrigger) {
+      let conditionMet = false;
+      let gateName = '';
+      let evidence = '';
+
+      if (hgb.projectType === 'App Demise') {
+        if (maxTrigger >= 45 && !hgb.itsaNfrCreated) {
+          conditionMet = true; gateName = 'M8 ITSA NFR'; evidence = 'ITSA NFR not created';
+        }
+        if (maxTrigger >= 14 && hgb.ilmStatus === 'Pending') {
+          conditionMet = true; gateName = 'M4 ILM Legal Hold'; evidence = 'ILM Legal Hold pending';
+        }
+      }
+      if (hgb.projectType === 'Tier 1 Uplift') {
+        if (maxTrigger >= 30 && !hgb.cqSubmitted) {
+          conditionMet = true; gateName = 'CQ Submission'; evidence = 'CQ not submitted to SLM RMS';
+        }
+      }
+
+      if (conditionMet) {
+        alerts.push(ALERT_TEMPLATES.HGB({
+          ...hgb,
+          daysToDelivery,
+          gateName,
+          gateStatus: 'Breached',
+          evidenceSummary: evidence,
+          severity: (daysToDelivery <= 7) ? 'red' : 'amber'
+        }));
+      }
+    }
+  }
+
+  // --- UC4: FCC ---
+  const fcc = docs.fcc;
+  if (fcc) {
+    const forecastTotal = fcc.milestoneCompletion > 0 ? (fcc.currentSpend / (fcc.milestoneCompletion / 100)) : fcc.currentSpend;
+    const overrunPct = ((forecastTotal - fcc.approvedBudget) / fcc.approvedBudget) * 100;
+    const slipDays = daysBetween(fcc.originalExpectedDelivery, fcc.expectedDelivery);
+    const slipWeeks = Math.round(slipDays / 7);
+    const vendorRisk = slipDays > 14 && fcc.autoRenewalTriggerDays > 0;
+
+    if (overrunPct > 10 || vendorRisk) {
+      alerts.push(ALERT_TEMPLATES.FCC({
+        ...fcc,
+        forecastTotal,
+        overrunPct,
+        slipDays,
+        slipWeeks,
+        severity: overrunPct > 20 ? 'red' : 'amber'
+      }));
+    }
+  }
+
+  return alerts;
+}
+
+// ============================================
+// DERIVED STATE BUILDERS
+// ============================================
+function buildMarkets(docs) {
+  const markets = [];
+  const today = '2026-06-02';
+
+  // Vietnam (from BVM doc)
+  if (docs.bvm && docs.bvm.market === 'Vietnam') {
+    const b = docs.bvm;
+    markets.push({ id: 'Vietnam', name: 'Vietnam', status: 'active', budget: b.approvedBudget, burned: b.currentSpend, completed: b.actualCompletion, rag: (b.currentSpend/b.approvedBudget > 0.5 && b.actualCompletion < 30) ? 'red' : 'amber', type: 'App Demise' });
+  }
+
+  // Indonesia (from HGB doc)
+  if (docs.hgb && docs.hgb.market === 'Indonesia') {
+    const days = daysBetween(today, docs.hgb.expectedDelivery);
+    markets.push({ id: 'Indonesia', name: 'Indonesia', status: 'active', budget: 380000, burned: 95000, completed: 30, rag: (days <= 45 && !docs.hgb.itsaNfrCreated) ? 'red' : 'green', type: 'App Demise' });
+  }
+
+  // ASP (from FCC doc)
+  if (docs.fcc && docs.fcc.market === 'ASP') {
+    const f = docs.fcc;
+    const forecast = f.milestoneCompletion > 0 ? (f.currentSpend / (f.milestoneCompletion / 100)) : f.currentSpend;
+    const overrun = ((forecast - f.approvedBudget) / f.approvedBudget) * 100;
+    markets.push({ id: 'ASP', name: 'ASP', status: 'active', budget: f.approvedBudget, burned: f.currentSpend, completed: f.milestoneCompletion, rag: overrun > 20 ? 'red' : (overrun > 10 ? 'amber' : 'green'), type: 'App Demise' });
+  }
+
+  // HK (from CMC doc downstream)
+  if (docs.cmc && docs.cmc.downstreamMarket === 'HK') {
+    markets.push({ id: 'HK', name: 'HK', status: 'active', budget: 420000, burned: 80000, completed: 15, rag: 'amber', type: 'App Demise' });
+  }
+
+  // India (from CMC doc upstream)
+  if (docs.cmc && docs.cmc.upstreamMarket === 'India') {
+    markets.push({ id: 'India', name: 'India', status: 'active', budget: 500000, burned: 250000, completed: 50, rag: docs.cmc.upstreamStatus === 'Blocked' ? 'red' : (docs.cmc.upstreamStatus === 'Delayed' ? 'amber' : 'green'), type: 'App Demise' });
+  }
+
+  // China (healthy)
+  markets.push({ id: 'China', name: 'China', status: 'active', budget: 800000, burned: 200000, completed: 30, rag: 'green', type: 'Tier 1 Uplift' });
+
+  return markets;
+}
+
+function buildGates(docs) {
+  const gates = [];
+  const today = '2026-06-02';
+
+  // Indonesia ITSA gate from HGB
+  if (docs.hgb && docs.hgb.market === 'Indonesia') {
+    const days = daysBetween(today, docs.hgb.expectedDelivery);
+    gates.push({
+      id: 'G-ITSA-ID', market: 'Indonesia', name: 'M8 ITSA NFR', projectType: 'App Demise',
+      dueDate: docs.hgb.expectedDelivery, daysRemaining: days,
+      status: (days <= 7) ? 'red' : (days <= 45 && !docs.hgb.itsaNfrCreated) ? 'red' : (days <= 45 ? 'amber' : 'green'),
+      evidence: docs.hgb.itsaNfrCreated ? 'ITSA created' : 'ITSA NFR not created',
+      trigger: days <= 7 ? 'T-7' : (days <= 14 ? 'T-14' : (days <= 30 ? 'T-30' : (days <= 45 ? 'T-45' : null)))
+    });
+  }
+
+  // Vietnam ILM gate
+  gates.push({
+    id: 'G-ILM-VN', market: 'Vietnam', name: 'M4 ILM Legal Hold', projectType: 'App Demise',
+    dueDate: '2026-06-20', daysRemaining: daysBetween(today, '2026-06-20'),
+    status: 'amber', evidence: 'Legal Hold status: Pending', trigger: 'T-14'
+  });
+
+  // ASP DR Role Swap
+  gates.push({
+    id: 'G-DR-ASP', market: 'ASP', name: 'DR Role Swap', projectType: 'Tier 1 Uplift',
+    dueDate: '2026-08-10', daysRemaining: daysBetween(today, '2026-08-10'),
+    status: 'green', evidence: 'DCP 60% complete', trigger: null
+  });
+
+  // HK M3 gate
+  gates.push({
+    id: 'G-M3-HK', market: 'HK', name: 'M3 Infrastructure Migration', projectType: 'App Demise',
+    dueDate: '2026-11-15', daysRemaining: daysBetween(today, '2026-11-15'),
+    status: 'green', evidence: 'Awaiting India M3 handoff', trigger: null
+  });
+
+  // China gates (healthy)
+  gates.push({
+    id: 'G-CQ-CN', market: 'China', name: 'CQ Submission', projectType: 'Tier 1 Uplift',
+    dueDate: '2026-09-30', daysRemaining: daysBetween(today, '2026-09-30'),
+    status: 'green', evidence: 'Submitted and approved', trigger: null
+  });
+
+  return gates;
+}
+
+function buildBurnSeries(docs) {
+  const series = {};
+  const mkts = [
+    { id: 'Vietnam', budget: 400000, burned: 208000, completed: 28 },
+    { id: 'Indonesia', budget: 380000, burned: 95000, completed: 30 },
+    { id: 'ASP', budget: 650000, burned: 280000, completed: 35 },
+    { id: 'HK', budget: 420000, burned: 80000, completed: 15 },
+    { id: 'India', budget: 500000, burned: 250000, completed: 50 },
+    { id: 'China', budget: 800000, burned: 200000, completed: 30 }
+  ];
+
+  mkts.forEach(m => {
+    const weeks = [];
+    const burnPct = [];
+    const completionPct = [];
+    const totalWeeks = 26;
+    for (let w = 0; w <= totalWeeks; w += 2) {
+      weeks.push(w);
+      burnPct.push(Math.min(100, Math.round((w / totalWeeks) * (m.burned / m.budget) * 100)));
+      completionPct.push(Math.min(100, Math.round((w / totalWeeks) * m.completed)));
+    }
+    // Override final values
+    if (burnPct.length) burnPct[burnPct.length - 1] = Math.round((m.burned / m.budget) * 100);
+    if (completionPct.length) completionPct[completionPct.length - 1] = Math.round(m.completed);
+    series[m.id] = { weeks, burnPct, completionPct, budget: m.budget };
+  });
+
+  return series;
+}
+
+function buildForecastData(docs) {
+  const data = [];
+  const mkts = [
+    { market: 'Philippines', budget: 450000, spend: 460000, completion: 100 },
+    { market: 'Vietnam', budget: 400000, spend: 208000, completion: 28 },
+    { market: 'Indonesia', budget: 380000, spend: 95000, completion: 30 },
+    { market: 'ASP', budget: 650000, spend: 280000, completion: 35 },
+    { market: 'HK', budget: 420000, spend: 80000, completion: 15 },
+    { market: 'India', budget: 500000, spend: 250000, completion: 50 },
+    { market: 'China', budget: 800000, spend: 200000, completion: 30 }
+  ];
+
+  mkts.forEach(m => {
+    const forecast = m.completion > 0 ? (m.spend / (m.completion / 100)) : m.spend;
+    const overrun = ((forecast - m.budget) / m.budget) * 100;
+    data.push({
+      market: m.market,
+      overrun: Math.round(overrun),
+      forecast: Math.round(forecast),
+      budget: m.budget,
+      trend: [Math.round(overrun * 0.3), Math.round(overrun * 0.55), Math.round(overrun * 0.75), Math.round(overrun)]
+    });
+  });
+
+  return data;
+}
+
+function buildNetwork(docs) {
+  // Market Nodes (circles)
+  const nodes = [
+    { id: 'Vietnam', x: 200, y: 60, budget: 40, rag: 'red', label: 'Vietnam', detail: 'Burn mismatch, 52% spend / 28% completion', shape: 'circle' },
+    { id: 'Indonesia', x: 330, y: 60, budget: 38, rag: 'red', label: 'Indonesia', detail: 'T-42 to delivery, ITSA NFR not created', shape: 'circle' },
+    { id: 'ASP', x: 440, y: 150, budget: 65, rag: 'amber', label: 'ASP', detail: 'Forecasted 23% overrun, delivery slipped', shape: 'circle' },
+    { id: 'HK', x: 330, y: 260, budget: 42, rag: 'amber', label: 'HK', detail: 'Waiting for India M3, downstream at risk', shape: 'circle' },
+    { id: 'India', x: 200, y: 260, budget: 50, rag: 'amber', label: 'India', detail: 'M3 delayed +5 days', shape: 'circle' },
+    { id: 'China', x: 70, y: 150, budget: 80, rag: 'green', label: 'China', detail: 'Tier 1 Uplift on track, 30% completion', shape: 'circle' }
+  ];
+
+  // Resource Pool Nodes (hexagons)
+  nodes.push(
+    { id: 'SRE-Team', x: 200, y: 160, size: 28, rag: 'amber', label: 'SRE Team', detail: 'APAC Shared Pool', shape: 'hexagon', capacity: 80, capacityText: '8/10 FTE' },
+    { id: 'Arch-Review', x: 330, y: 160, size: 24, rag: 'amber', label: 'Arch Review', detail: 'Board Slots', shape: 'hexagon', capacity: 67, capacityText: '2/3 slots' },
+    { id: 'MS-COE', x: 440, y: 260, size: 22, rag: 'red', label: 'MS COE', detail: 'Support Allocation', shape: 'hexagon', capacity: 100, capacityText: '1/1 market' }
+  );
+
+  const deps = [
+    // Milestone Dependencies (solid arrows)
+    { from: 'India', to: 'HK', type: 'milestone', status: 'blocked', label: 'M3 Dependency' },
+    { from: 'HK', to: 'ASP', type: 'milestone', status: 'at-risk', label: 'ILM Handoff' },
+    { from: 'Indonesia', to: 'ASP', type: 'milestone', status: 'healthy', label: 'M2 Sync' },
+    { from: 'China', to: 'ASP', type: 'milestone', status: 'healthy', label: 'Regional Template' },
+    // Resource Contention (dotted/dashed arrows)
+    { from: 'India', to: 'SRE-Team', type: 'resource', status: 'consuming', label: 'Consuming' },
+    { from: 'HK', to: 'SRE-Team', type: 'resource', status: 'queued', label: 'Queued' },
+    { from: 'Vietnam', to: 'SRE-Team', type: 'resource', status: 'queued', label: 'Queued' },
+    { from: 'Indonesia', to: 'Arch-Review', type: 'resource', status: 'consuming', label: 'Consuming' },
+    { from: 'ASP', to: 'MS-COE', type: 'resource', status: 'consuming', label: 'Consuming' }
+  ];
+
+  return { nodes, deps };
+}
+
+// ============================================
+// RENDER FUNCTIONS
+// ============================================
+function renderNetworkGraph() {
+  const svg = $('#network-graph');
+  svg.innerHTML = '';
+  const nodes = state.networkNodes;
+  const edges = state.networkDeps;
+
+  // Zoom / Pan transform group
+  const gRoot = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  gRoot.setAttribute('transform', `translate(${state.svgPanX}, ${state.svgPanY}) scale(${state.svgZoom})`);
+  svg.appendChild(gRoot);
+
+  let filteredNodes = [...nodes];
+  let filteredEdges = [...edges];
+
+  if (state.marketFilter !== 'all') {
+    filteredEdges = filteredEdges.filter(e => e.from === state.marketFilter || e.to === state.marketFilter);
+    const usedIds = new Set(filteredEdges.flatMap(e => [e.from, e.to]));
+    filteredNodes = filteredNodes.filter(n => usedIds.has(n.id));
+  }
+  if (state.showCriticalOnly) {
+    filteredEdges = filteredEdges.filter(e => e.status !== 'healthy' && e.status !== 'consuming');
+    const usedIds = new Set(filteredEdges.flatMap(e => [e.from, e.to]));
+    filteredNodes = filteredNodes.filter(n => usedIds.has(n.id));
+  }
+
+  // Helper: hexagon points
+  function hexPoints(cx, cy, r) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const angle = (Math.PI / 3) * i - Math.PI / 6;
+      pts.push(`${cx + r * Math.cos(angle)},${cy + r * Math.sin(angle)}`);
+    }
+    return pts.join(' ');
+  }
+
+  // Helper: node radius
+  function nodeRadius(node) {
+    if (node.shape === 'hexagon') return node.size || 24;
+    return Math.sqrt(node.budget) * 2.2;
+  }
+
+  // Edges
+  filteredEdges.forEach(edge => {
+    const fromNode = nodes.find(n => n.id === edge.from);
+    const toNode = nodes.find(n => n.id === edge.to);
+    if (!fromNode || !toNode) return;
+
+    const isMilestone = edge.type === 'milestone';
+    const color = isMilestone
+      ? (edge.status === 'blocked' ? '#DB0011' : edge.status === 'at-risk' ? '#E8A838' : '#107E3E')
+      : (edge.status === 'consuming' ? '#1A2B4A' : '#666');
+
+    const dx = toNode.x - fromNode.x;
+    const dy = toNode.y - fromNode.y;
+    const len = Math.sqrt(dx*dx + dy*dy);
+    const nx = dx/len, ny = dy/len;
+    const startR = nodeRadius(fromNode);
+    const endR = nodeRadius(toNode);
+    const sx = fromNode.x + nx * startR;
+    const sy = fromNode.y + ny * startR;
+    const ex = toNode.x - nx * endR;
+    const ey = toNode.y - ny * endR;
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M${sx},${sy} L${ex},${ey}`);
+    path.setAttribute('stroke', color);
+    path.setAttribute('stroke-width', isMilestone ? '2' : '1.5');
+    path.setAttribute('fill', 'none');
+    if (isMilestone && edge.status === 'blocked') path.setAttribute('stroke-dasharray', '6 4');
+    if (isMilestone && edge.status === 'at-risk') path.classList.add('dash-animated');
+    if (!isMilestone) path.setAttribute('stroke-dasharray', '3 3');
+    gRoot.appendChild(path);
+
+    // Arrowhead for milestone edges only
+    if (isMilestone) {
+      const arrowSize = 7;
+      const angle = Math.atan2(dy, dx);
+      const ax = ex - arrowSize * Math.cos(angle - Math.PI/6);
+      const ay = ey - arrowSize * Math.sin(angle - Math.PI/6);
+      const bx = ex - arrowSize * Math.cos(angle + Math.PI/6);
+      const by = ey - arrowSize * Math.sin(angle + Math.PI/6);
+      const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      arrow.setAttribute('points', `${ex},${ey} ${ax},${ay} ${bx},${by}`);
+      arrow.setAttribute('fill', color);
+      gRoot.appendChild(arrow);
+    }
+
+    const midX = (fromNode.x + toNode.x) / 2;
+    const midY = (fromNode.y + toNode.y) / 2;
+    const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    lbl.setAttribute('x', midX); lbl.setAttribute('y', midY - 6);
+    lbl.setAttribute('text-anchor', 'middle'); lbl.setAttribute('font-size', '8'); lbl.setAttribute('fill', color);
+    lbl.textContent = edge.label;
+    gRoot.appendChild(lbl);
+  });
+
+  // Nodes
+  filteredNodes.forEach(node => {
+    const color = node.rag === 'red' ? '#DB0011' : node.rag === 'amber' ? '#E8A838' : node.rag === 'gray' ? '#999' : '#107E3E';
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.classList.add('network-node');
+
+    if (node.shape === 'hexagon') {
+      // Resource Pool Hexagon
+      const r = node.size || 24;
+      if (node.capacity > 90) g.classList.add('pulse-node-red');
+      else if (node.capacity > 70) g.classList.add('pulse-node-amber');
+
+      const hex = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      hex.setAttribute('points', hexPoints(node.x, node.y, r));
+      hex.setAttribute('fill', color);
+      g.appendChild(hex);
+
+      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      text.setAttribute('x', node.x); text.setAttribute('y', node.y - 2);
+      text.classList.add('resource-pool-label');
+      text.textContent = node.label;
+      g.appendChild(text);
+
+      const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      sub.setAttribute('x', node.x); sub.setAttribute('y', node.y + 6);
+      sub.classList.add('resource-pool-sublabel');
+      sub.textContent = node.detail;
+      g.appendChild(sub);
+
+      const cap = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      cap.setAttribute('x', node.x); cap.setAttribute('y', node.y + r + 10);
+      cap.classList.add('resource-pool-capacity');
+      cap.setAttribute('fill', node.capacity > 90 ? '#DB0011' : node.capacity > 70 ? '#E8A838' : '#107E3E');
+      cap.textContent = `${node.capacityText} (${node.capacity}%)`;
+      g.appendChild(cap);
+
+      g.addEventListener('click', () => {
+        const alert = state.alerts.find(a => a.type === 'CMC');
+        if (alert) openAlertPanel(alert.id);
+        else showToast('Resource pool details available in CMC alert');
+      });
+      setTooltip(g, `${node.label} (${node.detail}): ${node.capacityText} — ${node.capacity}% capacity`);
+    } else {
+      // Market Circle
+      const r = Math.sqrt(node.budget) * 2.2;
+      if (node.rag === 'red') g.classList.add('pulse-node-red');
+      if (node.rag === 'amber') g.classList.add('pulse-node-amber');
+
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', node.x); circle.setAttribute('cy', node.y); circle.setAttribute('r', r);
+      circle.setAttribute('fill', color);
+      g.appendChild(circle);
+
+      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      text.setAttribute('x', node.x); text.setAttribute('y', node.y + 4);
+      text.classList.add('network-label');
+      text.textContent = node.label;
+      g.appendChild(text);
+
+      const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      sub.setAttribute('x', node.x); sub.setAttribute('y', node.y + r + 14);
+      sub.classList.add('network-sublabel');
+      sub.textContent = node.detail;
+      g.appendChild(sub);
+
+      g.addEventListener('click', () => {
+        const alert = state.alerts.find(a => a.type === 'CMC');
+        if (alert) openAlertPanel(alert.id);
+      });
+      setTooltip(g, `${node.label}: ${node.detail} (Budget: $${node.budget}0K)`);
+    }
+    gRoot.appendChild(g);
+  });
+
+  // Banner
+  const banner = $('#alert-banner-a');
+  const cmcAlert = state.alerts.find(a => a.type === 'CMC');
+  if (cmcAlert && !state.resolvedAlerts.has(cmcAlert.id)) {
+    banner.classList.add('visible');
+    banner.textContent = `🔴 CASCADING RESOURCE BOTTLENECK: ${cmcAlert.l1.summary}`;
+  } else {
+    banner.classList.remove('visible');
+  }
+
+  // Zoom / Pan event handlers (attach once)
+  if (!svg._zoomInit) {
+    svg._zoomInit = true;
+    svg.style.cursor = 'grab';
+    let isPanning = false;
+    let startX = 0, startY = 0;
+
+    svg.addEventListener('wheel', (e) => {
+      if (!e.shiftKey) return; // normal wheel scrolls the page; Shift+Wheel zooms the SVG
+      e.preventDefault();
+      const scaleFactor = e.deltaY > 0 ? 0.9 : 1.1;
+      const newZoom = Math.max(0.5, Math.min(3, state.svgZoom * scaleFactor));
+      state.svgZoom = newZoom;
+      gRoot.setAttribute('transform', `translate(${state.svgPanX}, ${state.svgPanY}) scale(${state.svgZoom})`);
+    }, { passive: false });
+
+    svg.addEventListener('mousedown', (e) => {
+      isPanning = true;
+      startX = e.clientX - state.svgPanX;
+      startY = e.clientY - state.svgPanY;
+      svg.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isPanning) return;
+      state.svgPanX = e.clientX - startX;
+      state.svgPanY = e.clientY - startY;
+      gRoot.setAttribute('transform', `translate(${state.svgPanX}, ${state.svgPanY}) scale(${state.svgZoom})`);
+    });
+
+    window.addEventListener('mouseup', () => {
+      isPanning = false;
+      svg.style.cursor = 'grab';
+    });
+  }
+}
+
+function renderBurnChart() {
+  const svg = $('#burn-chart');
+  svg.innerHTML = '';
+  const w = 500, h = 260, pad = { t: 20, r: 50, b: 40, l: 50 };
+  const chartW = w - pad.l - pad.r;
+  const chartH = h - pad.t - pad.b;
+
+  const markets = state.marketFilter === 'all' ? Object.keys(state.burnSeries) : [state.marketFilter];
+  const allWeeks = [...new Set(markets.flatMap(m => state.burnSeries[m]?.weeks || []))].sort((a,b)=>a-b);
+  const maxWeek = allWeeks.length ? allWeeks[allWeeks.length - 1] : 30;
+
+  const xScale = v => pad.l + (v / maxWeek) * chartW;
+  const yScale = v => pad.t + chartH - (v / 100) * chartH;
+
+  // Healthy zone
+  const bandPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  bandPath.setAttribute('d', `M${pad.l},${yScale(100)} L${pad.l + chartW},${yScale(0)} L${pad.l + chartW},${yScale(20)} L${pad.l + chartW*0.8},${yScale(100)} Z`);
+  bandPath.classList.add('chart-healthy-band');
+  svg.appendChild(bandPath);
+
+  // Grid
+  for (let i = 0; i <= 100; i += 25) {
+    const y = yScale(i);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', pad.l); line.setAttribute('x2', pad.l + chartW);
+    line.setAttribute('y1', y); line.setAttribute('y2', y);
+    line.classList.add('chart-grid');
+    svg.appendChild(line);
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('x', pad.l - 8); txt.setAttribute('y', y + 3);
+    txt.setAttribute('text-anchor', 'end'); txt.setAttribute('font-size', '10'); txt.setAttribute('fill', '#666');
+    txt.textContent = i + '%';
+    svg.appendChild(txt);
+    const txtR = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txtR.setAttribute('x', pad.l + chartW + 8); txtR.setAttribute('y', y + 3);
+    txtR.setAttribute('text-anchor', 'start'); txtR.setAttribute('font-size', '10'); txtR.setAttribute('fill', '#666');
+    txtR.textContent = i + '%';
+    svg.appendChild(txtR);
+  }
+
+  [30, 50].forEach(th => {
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', pad.l); line.setAttribute('x2', pad.l + chartW);
+    line.setAttribute('y1', yScale(th)); line.setAttribute('y2', yScale(th));
+    line.classList.add('chart-threshold');
+    svg.appendChild(line);
+  });
+
+  for (let i = 0; i <= maxWeek; i += 4) {
+    const x = xScale(i);
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('x', x); txt.setAttribute('y', h - 10);
+    txt.setAttribute('text-anchor', 'middle'); txt.setAttribute('font-size', '10'); txt.setAttribute('fill', '#666');
+    txt.textContent = 'W' + i;
+    svg.appendChild(txt);
+  }
+
+  const xAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  xAxis.setAttribute('x1', pad.l); xAxis.setAttribute('x2', pad.l + chartW);
+  xAxis.setAttribute('y1', pad.t + chartH); xAxis.setAttribute('y2', pad.t + chartH);
+  xAxis.classList.add('chart-axis');
+  svg.appendChild(xAxis);
+
+  const colors = { Vietnam: '#DB0011', Indonesia: '#107E3E', ASP: '#E8A838', HK: '#1A2B4A', Philippines: '#999', India: '#0072C6', China: '#107E3E' };
+
+  markets.forEach(m => {
+    const s = state.burnSeries[m];
+    if (!s) return;
+
+    let dArea = `M${xScale(s.weeks[0])},${yScale(0)}`;
+    s.weeks.forEach((wk, i) => { dArea += ` L${xScale(wk)},${yScale(s.burnPct[i])}`; });
+    dArea += ` L${xScale(s.weeks[s.weeks.length-1])},${yScale(0)} Z`;
+    const area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    area.setAttribute('d', dArea);
+    area.setAttribute('fill', colors[m] || '#999');
+    area.setAttribute('fill-opacity', '0.08');
+    svg.appendChild(area);
+
+    let dLine = '';
+    s.weeks.forEach((wk, i) => { dLine += (i===0?'M':'L') + xScale(wk) + ',' + yScale(s.burnPct[i]) + ' '; });
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    line.setAttribute('d', dLine);
+    line.setAttribute('stroke', colors[m] || '#999');
+    line.setAttribute('stroke-width', '2');
+    line.setAttribute('fill', 'none');
+    line.classList.add('chart-line');
+    svg.appendChild(line);
+
+    let dComp = '';
+    s.weeks.forEach((wk, i) => { dComp += (i===0?'M':'L') + xScale(wk) + ',' + yScale(s.completionPct[i]) + ' '; });
+    const compLine = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    compLine.setAttribute('d', dComp);
+    compLine.setAttribute('stroke', colors[m] || '#999');
+    compLine.setAttribute('stroke-width', '1.5');
+    compLine.setAttribute('stroke-dasharray', '4 3');
+    compLine.setAttribute('fill', 'none');
+    svg.appendChild(compLine);
+
+    s.weeks.forEach((wk, i) => {
+      if (s.burnPct[i] > 50 && s.completionPct[i] < 30) {
+        const cx = xScale(wk), cy = yScale(s.burnPct[i]);
+        const marker = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        marker.setAttribute('cx', cx); marker.setAttribute('cy', cy); marker.setAttribute('r', 6);
+        marker.setAttribute('fill', '#DB0011');
+        marker.classList.add('chart-marker', 'pulse-node-red');
+        marker.style.cursor = 'pointer';
+        marker.addEventListener('click', () => { const a = state.alerts.find(x => x.type === 'BVM'); if (a) openAlertPanel(a.id); });
+        setTooltip(marker, `${m} W${wk}: Burn ${s.burnPct[i]}%, Completion ${s.completionPct[i]}%`);
+        svg.appendChild(marker);
+      }
+    });
+  });
+
+  const legendItems = markets.map(m => ({ name: m, color: colors[m] || '#999' }));
+  legendItems.forEach((item, i) => {
+    const lx = pad.l + i * 70;
+    const ly = 12;
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', lx); rect.setAttribute('y', ly - 6); rect.setAttribute('width', 10); rect.setAttribute('height', 4);
+    rect.setAttribute('fill', item.color);
+    svg.appendChild(rect);
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('x', lx + 14); txt.setAttribute('y', ly);
+    txt.setAttribute('font-size', '9'); txt.setAttribute('fill', '#666');
+    txt.textContent = item.name;
+    svg.appendChild(txt);
+  });
+
+  const miniContainer = $('#mini-cards-b');
+  miniContainer.innerHTML = '';
+  markets.forEach(m => {
+    const s = state.burnSeries[m];
+    if (!s) return;
+    const lastIdx = s.weeks.length - 1;
+    const burn = s.burnPct[lastIdx];
+    const comp = s.completionPct[lastIdx];
+    let cardClass = 'green';
+    if (burn > 50 && comp < 30) cardClass = 'red';
+    else if (burn > 40 || comp < 35) cardClass = 'amber';
+    if (m === 'Philippines') cardClass = 'gray';
+
+    const card = document.createElement('div');
+    card.className = `mini-card ${cardClass}`;
+    card.innerHTML = `<div class="mini-card-title">${m}</div><div class="mini-card-value">Burn: ${burn}% | Vel: ${comp}%</div>`;
+    card.addEventListener('click', () => { if (cardClass === 'red') { const a = state.alerts.find(x => x.type === 'BVM'); if (a) openAlertPanel(a.id); } });
+    miniContainer.appendChild(card);
+  });
+
+  // Banner
+  const banner = $('#alert-banner-b');
+  const bvmAlert = state.alerts.find(a => a.type === 'BVM');
+  if (bvmAlert && !state.resolvedAlerts.has(bvmAlert.id)) {
+    banner.classList.add('visible');
+    banner.textContent = `🟡 ${bvmAlert.l1.summary}`;
+  } else {
+    banner.classList.remove('visible');
+  }
+}
+
+function renderTower() {
+  const container = $('#tower-container');
+  container.innerHTML = '';
+
+  let gates = [...state.gates];
+  if (state.marketFilter !== 'all') gates = gates.filter(g => g.market === state.marketFilter);
+  if (state.gateFilter !== 'all') gates = gates.filter(g => g.projectType === state.gateFilter);
+
+  if (state.gateSort === 'date') gates.sort((a,b) => a.daysRemaining - b.daysRemaining);
+  else if (state.gateSort === 'severity') {
+    const sevOrder = { red: 0, amber: 1, green: 2, gray: 3 };
+    gates.sort((a,b) => sevOrder[a.status] - sevOrder[b.status]);
+  } else {
+    gates.sort((a,b) => a.market.localeCompare(b.market));
+  }
+
+  const byMarket = {};
+  gates.forEach(g => { byMarket[g.market] = byMarket[g.market] || []; byMarket[g.market].push(g); });
+
+  // FOCUSED MODE: single market
+  if (state.towerFocusedMarket) {
+    const mgates = byMarket[state.towerFocusedMarket] || [];
+
+    // Back button
+    const backBtn = document.createElement('button');
+    backBtn.className = 'tower-back-btn';
+    backBtn.innerHTML = '← Back to All Markets';
+    backBtn.addEventListener('click', () => {
+      state.towerFocusedMarket = null;
+      renderTower();
+    });
+    container.appendChild(backBtn);
+
+    // Market title with severity badge
+    const focusTitle = document.createElement('div');
+    focusTitle.className = 'tower-focus-title';
+    const redCount = mgates.filter(g => g.status === 'red').length;
+    const amberCount = mgates.filter(g => g.status === 'amber').length;
+    let badgeHtml = '';
+    if (redCount) badgeHtml += `<span class="tower-focus-badge" style="background:rgba(219,0,17,0.1);color:#DB0011">🔴 ${redCount}</span>`;
+    if (amberCount) badgeHtml += `<span class="tower-focus-badge" style="background:rgba(232,168,56,0.15);color:#9a6b15">🟡 ${amberCount}</span>`;
+    focusTitle.innerHTML = `${state.towerFocusedMarket} — ${mgates.length} Hard Gate${mgates.length > 1 ? 's' : ''} ${badgeHtml}`;
+    container.appendChild(focusTitle);
+
+    // NOW line
+    const nowLine = document.createElement('div');
+    nowLine.className = 'tower-now-line';
+    nowLine.innerHTML = '<div class="tower-now-label">NOW</div>';
+    container.appendChild(nowLine);
+
+    // Gates list (fully expanded)
+    const gatesDiv = document.createElement('div');
+    gatesDiv.className = 'tower-gates-focus';
+    mgates.forEach(g => {
+      const gateEl = document.createElement('div');
+      gateEl.className = `tower-gate ${g.status}`;
+      if (g.status === 'red' && g.daysRemaining < 0) gateEl.classList.add('pulse-red');
+      if (g.status === 'amber' && g.daysRemaining <= 14) gateEl.classList.add('pulse-amber');
+      const daysText = g.daysRemaining < 0 ? `+${Math.abs(g.daysRemaining)}d overdue` : `T-${g.daysRemaining}`;
+      gateEl.innerHTML = `
+        <div class="gate-date">${g.dueDate.slice(5)}</div>
+        <div class="gate-info">
+          <div class="gate-name">${g.name}</div>
+          <div class="gate-detail">${g.projectType}${g.evidence ? ' · ' + g.evidence : ''}</div>
+        </div>
+        <div class="gate-days ${g.status}">${daysText}</div>
+      `;
+      gateEl.addEventListener('click', () => {
+        let alert = (state.alerts || []).find(a => a.type === 'HGB' && !state.resolvedAlerts.has(a.id));
+        if (!alert) {
+          // Fallback: create a transient alert from gate data so every gate is clickable
+          const fallbackId = 'RISK-HGB-' + g.id;
+          alert = state.alerts.find(a => a.id === fallbackId);
+          if (!alert) {
+            alert = {
+              id: fallbackId,
+              type: 'HGB',
+              severity: g.status === 'red' ? 'red' : 'amber',
+              title: 'Hard Gate — ' + g.market + ' ' + g.name,
+              market: g.market,
+              widget: 'C',
+              l1: {
+                summary: g.market + ' ' + g.name + ' — ' + g.evidence + '. Due ' + g.dueDate + ' (T-' + g.daysRemaining + ').',
+                impact: 'Downstream milestones may slip if gate not cleared on time.',
+                evidence: 'Gate status: ' + g.status.toUpperCase() + '. ' + g.evidence + '.'
+              },
+              l2: {
+                summary: 'Escalate to ' + g.market + ' Delivery Lead within 24h. Update gate tracker.',
+                owner: g.market + ' Delivery Lead',
+                action: 'Submit gate clearance evidence to programme office within 48h.'
+              },
+              l3: {
+                summary: 'SOX fine exposure and licence leakage risk if gate breached.',
+                roi: 'Expediting gate clearance now prevents downstream milestone slippage.'
+              },
+              l4: {
+                summary: 'FY26 target at risk if ' + g.name + ' not cleared. GCIO metric impact.',
+                recommendation: g.status === 'red' ? 'Notify ' + g.market + ' Country CFO and escalate to programme director.' : 'Monitor at L2; no executive action required if resolved within 48h.'
+              }
+            };
+            state.alerts.push(alert);
+          }
+        }
+        openAlertPanel(alert.id);
+      });
+      gatesDiv.appendChild(gateEl);
+    });
+    container.appendChild(gatesDiv);
+
+    $('#next-48h').textContent = gates.filter(g => g.daysRemaining >= 0 && g.daysRemaining <= 2 && g.status !== 'green').length;
+    return;
+  }
+
+  // DEFAULT MODE: compact market list
+  const nowLine = document.createElement('div');
+  nowLine.className = 'tower-now-line';
+  nowLine.innerHTML = '<div class="tower-now-label">NOW</div>';
+  container.appendChild(nowLine);
+
+  const listDiv = document.createElement('div');
+  listDiv.className = 'tower-market-list';
+
+  Object.entries(byMarket).forEach(([market, mgates]) => {
+    const header = document.createElement('div');
+    header.className = 'tower-market-header';
+    const criticalCount = mgates.filter(g => g.status === 'red').length;
+    const amberCount = mgates.filter(g => g.status === 'amber').length;
+    let badges = '';
+    if (criticalCount) badges += ` 🔴 ${criticalCount}`;
+    if (amberCount) badges += ` 🟡 ${amberCount}`;
+    header.innerHTML = `<span>${market} (${mgates.length} gates)</span><span>${badges} <span class="arrow">Click to View →</span></span>`;
+    header.addEventListener('click', () => {
+      state.towerFocusedMarket = market;
+      renderTower();
+    });
+    listDiv.appendChild(header);
+  });
+
+  container.appendChild(listDiv);
+  $('#next-48h').textContent = gates.filter(g => g.daysRemaining >= 0 && g.daysRemaining <= 2 && g.status !== 'green').length;
+}
+
+function renderForecastGauge() {
+  const svg = $('#forecast-gauge');
+  svg.innerHTML = '';
+  const cx = 100, cy = 100, r = 70;
+
+  let data = [...state.forecastData];
+  if (state.marketFilter !== 'all') data = data.filter(d => d.market === state.marketFilter);
+
+  const avgOverrun = data.length ? data.reduce((s,d) => s + Math.max(0, d.overrun), 0) / data.length : 0;
+
+  const arcPath = (start, end, innerR, outerR) => {
+    const polar = (angle, radius) => {
+      const rad = (angle - 180) * Math.PI / 180;
+      return [cx + radius * Math.cos(rad), cy + radius * Math.sin(rad)];
+    };
+    const [sx, sy] = polar(start, outerR);
+    const [ex, ey] = polar(end, outerR);
+    const [ix, iy] = polar(end, innerR);
+    const [isx, isy] = polar(start, innerR);
+    const largeArc = end - start > 180 ? 1 : 0;
+    return `M${sx},${sy} A${outerR},${outerR} 0 ${largeArc},1 ${ex},${ey} L${ix},${iy} A${innerR},${innerR} 0 ${largeArc},0 ${isx},${isy} Z`;
+  };
+
+  // Zones: 0% green, 0-10% amber, >10% red
+  const zones = [
+    { start: 0, end: 18, color: '#107E3E' },
+    { start: 18, end: 90, color: '#E8A838' },
+    { start: 90, end: 180, color: '#DB0011' }
+  ];
+  zones.forEach(z => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', arcPath(z.start, z.end, r - 12, r));
+    path.setAttribute('fill', z.color);
+    path.setAttribute('opacity', '0.85');
+    svg.appendChild(path);
+  });
+
+  const angle = 180 * (Math.min(avgOverrun, 100) / 100);
+  const needleLen = r - 6;
+  const rad = (angle - 180) * Math.PI / 180;
+  const nx = cx + needleLen * Math.cos(rad);
+  const ny = cy + needleLen * Math.sin(rad);
+
+  const needle = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  needle.setAttribute('x1', cx); needle.setAttribute('y1', cy);
+  needle.setAttribute('x2', nx); needle.setAttribute('y2', ny);
+  needle.setAttribute('stroke', '#333'); needle.setAttribute('stroke-width', '3');
+  needle.setAttribute('stroke-linecap', 'round');
+  needle.classList.add('gauge-needle');
+  svg.appendChild(needle);
+
+  const pivot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  pivot.setAttribute('cx', cx); pivot.setAttribute('cy', cy); pivot.setAttribute('r', 5);
+  pivot.setAttribute('fill', '#333');
+  svg.appendChild(pivot);
+
+  const valText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  valText.setAttribute('x', cx); valText.setAttribute('y', cy + 22);
+  valText.setAttribute('text-anchor', 'middle');
+  valText.classList.add('gauge-value');
+  valText.textContent = (avgOverrun > 0 ? '+' : '') + Math.round(avgOverrun) + '%';
+  svg.appendChild(valText);
+
+  const lblText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  lblText.setAttribute('x', cx); lblText.setAttribute('y', cy + 38);
+  lblText.classList.add('gauge-label');
+  lblText.textContent = 'Portfolio Avg';
+  svg.appendChild(lblText);
+
+  // Overrun bars
+  const barsContainer = $('#overrun-bars');
+  barsContainer.innerHTML = '';
+  data.forEach(d => {
+    const row = document.createElement('div');
+    row.className = 'overrun-bar-row';
+    const overrun = Math.max(0, d.overrun);
+    const barClass = overrun > 20 ? 'red' : overrun > 10 ? 'amber' : 'green';
+    const valueText = state.showForecastCost ? formatCurrency(d.forecast) : (overrun > 0 ? '+' + overrun + '%' : overrun + '%');
+
+    const sparkW = 40, sparkH = 20;
+    const maxT = Math.max(...d.trend, 30);
+    const minT = Math.min(...d.trend, -10);
+    const sx = (i) => (i / (d.trend.length - 1)) * sparkW;
+    const sy = (v) => sparkH - ((v - minT) / (maxT - minT)) * sparkH;
+    let spPath = `M${sx(0)},${sy(d.trend[0])}`;
+    d.trend.forEach((v, i) => { if (i > 0) spPath += ` L${sx(i)},${sy(v)}`; });
+
+    row.innerHTML = `
+      <div class="overrun-bar-label">${d.market}</div>
+      <div class="overrun-bar-track">
+        <div class="overrun-bar-fill ${barClass}" style="width:${Math.min(Math.abs(overrun), 100)}%"></div>
+      </div>
+      <svg class="overrun-sparkline" viewBox="0 0 ${sparkW} ${sparkH}">
+        <path d="${spPath}" fill="none" stroke="${barClass==='red'?'#DB0011':barClass==='amber'?'#E8A838':'#107E3E'}" stroke-width="1.5"/>
+      </svg>
+      <div class="overrun-bar-value ${barClass}">${valueText}</div>
+    `;
+    row.addEventListener('click', () => { if (overrun > 10) { const a = state.alerts.find(x => x.type === 'FCC'); if (a) openAlertPanel(a.id); } });
+    barsContainer.appendChild(row);
+  });
+
+  // Banner
+  const banner = $('#alert-banner-d');
+  const fccAlert = state.alerts.find(a => a.type === 'FCC');
+  if (fccAlert && !state.resolvedAlerts.has(fccAlert.id)) {
+    banner.classList.add('visible');
+    banner.textContent = `🟡 ${fccAlert.l1.summary}`;
+  } else {
+    banner.classList.remove('visible');
+  }
+}
+
+// ============================================
+// ALERT DETAIL PANEL
+// ============================================
+function openAlertPanel(alertId) {
+  const alert = state.alerts.find(a => a.id === alertId);
+  if (!alert) return;
+  state.activeAlert = alert;
+
+  $('#panel-alert-id').textContent = alert.id;
+  $('#panel-alert-title').textContent = alert.title;
+  $('#panel-severity').textContent = (alert.severity === 'red' ? '🔴 Critical' : '🟡 Warning');
+  $('#panel-severity').className = 'severity-badge ' + (alert.severity === 'red' ? 'severity-red' : 'severity-amber');
+
+  $$('.panel-tab').forEach(t => t.classList.remove('active'));
+  $('.panel-tab[data-tab="l1"]').classList.add('active');
+  renderPanelTab('l1');
+
+  $('#overlay-backdrop').classList.add('open');
+  $('#detail-panel').classList.add('open');
+}
+
+function closeAlertPanel() {
+  $('#overlay-backdrop').classList.remove('open');
+  $('#detail-panel').classList.remove('open');
+  state.activeAlert = null;
+}
+
+// ============================================
+// MARKET PERSONNEL PANEL
+// ============================================
+function openMarketPanel(marketId) {
+  const data = PERSONNEL[marketId];
+  if (!data) return;
+  const marketNode = state.networkNodes.find(n => n.id === marketId);
+  const rag = marketNode ? marketNode.rag : 'gray';
+  const ragDot = rag === 'red' ? '🔴' : rag === 'amber' ? '🟡' : '🟢';
+
+  $('#mp-title').innerHTML = `${ragDot} ${marketId}`;
+  $('#mp-sub').textContent = `HSBC Software Company — ${marketId} Team Overview`;
+
+  renderMarketPanel(marketId, data);
+
+  $('#market-panel-overlay').classList.add('open');
+  $('#market-panel').classList.add('open');
+}
+
+function closeMarketPanel() {
+  $('#market-panel-overlay').classList.remove('open');
+  $('#market-panel').classList.remove('open');
+}
+
+function renderMarketPanel(marketId, data) {
+  const container = $('#market-panel-content');
+  const total = (data.techLeads || []).length + (data.pms || []).length;
+
+  const renderPersonCard = (person, role) => {
+    const roleLabel = role === 'techLeads' ? 'Tech Lead' : 'PM';
+    const roleClass = role === 'techLeads' ? 'tl' : 'pm';
+    const initials = person.name.split(' ').map(w => w[0]).join('');
+
+    let projectsHtml = '';
+    if (person.projects && person.projects.length > 0) {
+      projectsHtml = person.projects.map(p => {
+        const chipClass = p.type === 'App Demise' ? 'demise' : 'uplift';
+        const chipLabel = p.type === 'App Demise' ? 'AD' : 'T1U';
+        return `<span class="mp-chip ${chipClass}" title="${p.name}">${chipLabel} · ${p.name}</span>`;
+      }).join('');
+    } else {
+      projectsHtml = '<span class="mp-empty">No active projects</span>';
+    }
+
+    return `
+      <div class="mp-card">
+        <div class="mp-card-header">
+          <div class="mp-avatar">${initials}</div>
+          <div class="mp-name">${person.name}</div>
+          <div class="mp-role ${roleClass}">${roleLabel}</div>
+        </div>
+        <div class="mp-projects-label">Projects</div>
+        <div class="mp-projects">${projectsHtml}</div>
+      </div>
+    `;
+  };
+
+  let html = `
+    <div class="panel-section">
+      <div class="panel-section-title">Team Size</div>
+      <div class="panel-section-body" style="font-size:13px;">
+        <strong>${total}</strong> people in ${marketId} —
+        <strong>${(data.techLeads || []).length}</strong> Tech Lead${(data.techLeads || []).length !== 1 ? 's' : ''},
+        <strong>${(data.pms || []).length}</strong> PM${(data.pms || []).length !== 1 ? 's' : ''}
+      </div>
+    </div>
+  `;
+
+  if (data.techLeads && data.techLeads.length > 0) {
+    html += `
+      <div class="mp-section">
+        <div class="mp-section-title">
+          👤 Tech Leads <span class="mp-count">${data.techLeads.length}</span>
+        </div>
+        ${data.techLeads.map(p => renderPersonCard(p, 'techLeads')).join('')}
+      </div>
+    `;
+  }
+
+  if (data.pms && data.pms.length > 0) {
+    html += `
+      <div class="mp-section">
+        <div class="mp-section-title">
+          📋 PMs <span class="mp-count">${data.pms.length}</span>
+        </div>
+        ${data.pms.map(p => renderPersonCard(p, 'pms')).join('')}
+      </div>
+    `;
+  }
+
+  container.innerHTML = html;
+}
+
+function renderPanelTab(tab) {
+  const alert = state.activeAlert;
+  if (!alert) return;
+  const content = $('#panel-content');
+  const data = alert[tab];
+  if (!data) { content.innerHTML = '<p>No data available.</p>'; return; }
+
+  let html = '';
+  if (tab === 'l1') {
+    html = `
+      <div class="panel-section"><div class="panel-section-title">Execution Summary</div><div class="panel-section-body">${data.summary}</div></div>
+      <div class="panel-section"><div class="panel-section-title">Impact</div><div class="panel-section-body">${data.impact}</div></div>
+      <div class="panel-section"><div class="panel-section-title">Evidence</div><div class="panel-section-body">${data.evidence}</div></div>
+    `;
+  } else if (tab === 'l2') {
+    html = `
+      <div class="panel-section"><div class="panel-section-title">Control Summary</div><div class="panel-section-body">${data.summary}</div></div>
+      <div class="panel-field"><span class="panel-field-label">Owner</span><span class="panel-field-value">${data.owner}</span></div>
+      <div class="panel-section" style="margin-top:16px"><div class="panel-section-title">Recommended Action</div><div class="panel-section-body">${data.action}</div></div>
+    `;
+  } else if (tab === 'l3') {
+    html = `
+      <div class="panel-section"><div class="panel-section-title">Value Impact</div><div class="panel-section-body">${data.summary}</div></div>
+      <div class="panel-section"><div class="panel-section-title">ROI Analysis</div><div class="panel-section-body">${data.roi}</div></div>
+    `;
+  } else if (tab === 'l4') {
+    html = `
+      <div class="panel-section"><div class="panel-section-title">Executive Summary</div><div class="panel-section-body">${data.summary}</div></div>
+      <div class="panel-section"><div class="panel-section-title">Recommendation</div><div class="panel-section-body" style="color:#DB0011; font-weight:600">${data.recommendation}</div></div>
+    `;
+  }
+  content.innerHTML = html;
+}
+
+// ============================================
+// SUMMARY & BADGES
+// ============================================
+function updateSummaryCards() {
+  const mkts = state.markets || [];
+  const atRisk = mkts.filter(m => m.rag === 'red' || m.rag === 'amber').length;
+  const budgetRisk = mkts.filter(m => (m.burned / m.budget > 0.5 && m.completed < 35) || m.rag === 'red').reduce((s, m) => s + (m.budget || 0), 0);
+  const breached = (state.gates || []).filter(g => g.status === 'red' && g.daysRemaining < 0).length;
+  const overrunCount = (state.forecastData || []).filter(d => d.overrun > 10).length;
+
+  $('#summary-markets').textContent = `${atRisk}/${mkts.length || 7}`;
+  $('#summary-budget').textContent = formatCurrency(budgetRisk || 1050000);
+  $('#summary-gates').textContent = breached || 1;
+  $('#summary-overrun').textContent = overrunCount || 1;
+}
+
+function updateAlertBadges() {
+  const counts = { A: 0, B: 0, C: 0, D: 0 };
+  (state.alerts || []).forEach(a => {
+    if (!state.resolvedAlerts.has(a.id)) counts[a.widget]++;
+  });
+  const total = Object.values(counts).reduce((s, v) => s + v, 0);
+  $('#alert-badge').textContent = total;
+  if (total > 0) $('#alert-bell').classList.add('pulse');
+  else $('#alert-bell').classList.remove('pulse');
+
+  ['A','B','C','D'].forEach(w => {
+    const el = $(`#badge-${w.toLowerCase()}`);
+    const c = counts[w];
+    if (c === 0) { el.textContent = 'Clean'; el.className = 'widget-badge badge-green'; }
+    else {
+      const hasRed = (state.alerts || []).some(a => a.widget === w && a.severity === 'red' && !state.resolvedAlerts.has(a.id));
+      el.textContent = `${c} Alert${c>1?'s':''}`;
+      el.className = 'widget-badge ' + (hasRed ? 'badge-red' : 'badge-amber');
+    }
+  });
+}
+
+// ============================================
+// INPUT DOCUMENT MANAGER
+// ============================================
+let managerActiveTab = 'cmc';
+
+function openManager() {
+  $('#manager-overlay').classList.add('open');
+  $('#manager-panel').classList.add('open');
+  renderManagerTab(managerActiveTab);
+}
+
+function closeManager() {
+  $('#manager-overlay').classList.remove('open');
+  $('#manager-panel').classList.remove('open');
+}
+
+function goToStep(uc) {
+  renderManagerTab(uc);
+}
+
+function launchDashboard() {
+  const skipCheck = $('#skip-onboarding-check');
+  if (skipCheck && skipCheck.checked) {
+    try { localStorage.setItem('cmri_skip_onboarding', '1'); } catch(e) {}
+  }
+  closeManager();
+  showToast('🚀 Dashboard launched — Cross-Market Risk Intelligence');
+}
+
+function updateStepper(uc) {
+  const stepMap = { cmc: 1, bvm: 2, hgb: 3, fcc: 4 };
+  const activeStep = stepMap[uc] || 1;
+  $$('.step-item').forEach(item => {
+    const step = parseInt(item.dataset.step);
+    item.classList.remove('active', 'completed');
+    if (step === activeStep) item.classList.add('active');
+    else if (step < activeStep) item.classList.add('completed');
+  });
+}
+
+function renderManagerTab(uc) {
+  managerActiveTab = uc;
+  $$('.manager-tab').forEach(t => t.classList.toggle('active', t.dataset.uc === uc));
+  updateStepper(uc);
+
+  const container = $('#manager-content');
+  const docs = state.simDocs;
+
+  if (uc === 'cmc') {
+    const d = docs.cmc || {};
+    container.innerHTML = `
+      <div class="sim-form">
+        <div class="sim-form-title">CMC-001 — Cross-Market Milestone Cascade</div>
+        <div class="sim-form-grid">
+          <div class="sim-field"><label>Upstream Market</label><select id="cmc-up-market">${marketOptions(d.upstreamMarket)}</select></div>
+          <div class="sim-field"><label>Upstream Milestone Status</label><select id="cmc-up-status"><option>On Track</option><option>Delayed</option><option selected>Blocked</option></select></div>
+          <div class="sim-field"><label>Upstream Delay (days)</label><input type="number" id="cmc-up-delay" value="${d.upstreamDelayDays || 5}"></div>
+          <div class="sim-field"><label>Downstream Market</label><select id="cmc-ds-market">${marketOptions(d.downstreamMarket, true)}</select></div>
+          <div class="sim-field"><label>Downstream Expected Delivery</label><input type="date" id="cmc-ds-delivery" value="${d.downstreamExpectedDelivery || '2026-11-15'}"></div>
+          <div class="sim-field"><label>Downstream Last Updated</label><input type="date" id="cmc-ds-updated" value="${d.downstreamLastUpdated || '2026-05-28'}"></div>
+          <div class="sim-field"><label>Downstream RAG Status</label><select id="cmc-ds-rag"><option>Green</option><option>Amber</option><option>Red</option></select></div>
+        </div>
+        <div class="sim-actions">
+          <button class="sim-btn info" onclick="loadDemoCMC()">Load Demo Data</button>
+          <button class="sim-btn primary" onclick="simulateCMC()">Update & Simulate</button>
+          <button class="sim-btn" onclick="resetCMC()">Reset</button>
+        </div>
+      </div>
+      <div class="sim-result" id="cmc-result" style="display:none"></div>
+      ${renderDocList('cmc')}
+    `;
+    $('#cmc-up-status').value = d.upstreamStatus || 'Delayed';
+    $('#cmc-ds-rag').value = d.downstreamRag || 'Green';
+  }
+
+  if (uc === 'bvm') {
+    const d = docs.bvm || {};
+    container.innerHTML = `
+      <div class="sim-form">
+        <div class="sim-form-title">BVM-002 — Financial Burn vs. Velocity Mismatch</div>
+        <div class="sim-form-grid">
+          <div class="sim-field"><label>Market</label><select id="bvm-market">${marketOptions(d.market)}</select></div>
+          <div class="sim-field"><label>Approved Budget (USD)</label><input type="number" id="bvm-budget" value="${d.approvedBudget || 400000}"></div>
+          <div class="sim-field"><label>Current Spend (USD)</label><input type="number" id="bvm-spend" value="${d.currentSpend || 208000}"></div>
+          <div class="sim-field"><label>Monthly Burn Rate (USD)</label><input type="number" id="bvm-burn" value="${d.monthlyBurnRate || 42000}"></div>
+          <div class="sim-field"><label>Planned Completion %</label><input type="number" id="bvm-planned" value="${d.plannedCompletion || 45}"></div>
+          <div class="sim-field"><label>Actual Completion %</label><input type="number" id="bvm-actual" value="${d.actualCompletion || 28}"></div>
+          <div class="sim-field"><label>Baseline Cost per Milestone</label><input type="number" id="bvm-baseline" value="${d.baselineCostPerMilestone || 11000}"></div>
+        </div>
+        <div class="sim-actions">
+          <button class="sim-btn info" onclick="loadDemoBVM()">Load Demo Data</button>
+          <button class="sim-btn primary" onclick="simulateBVM()">Update & Simulate</button>
+          <button class="sim-btn" onclick="resetBVM()">Reset</button>
+        </div>
+      </div>
+      <div class="sim-result" id="bvm-result" style="display:none"></div>
+      ${renderDocList('bvm')}
+    `;
+  }
+
+  if (uc === 'hgb') {
+    const d = docs.hgb || {};
+    container.innerHTML = `
+      <div class="sim-form">
+        <div class="sim-form-title">HGB-003 — Hard Gate Countdown Tower</div>
+        <div class="sim-form-grid">
+          <div class="sim-field"><label>Market</label><select id="hgb-market">${marketOptions(d.market)}</select></div>
+          <div class="sim-field"><label>Project Type</label><select id="hgb-type"><option>App Demise</option><option>Tier 1 Uplift</option></select></div>
+          <div class="sim-field"><label>Expected Delivery Date</label><input type="date" id="hgb-delivery" value="${d.expectedDelivery || '2026-10-31'}"></div>
+          <div class="sim-field"><label>ITSA NFR Created</label><select id="hgb-itsa"><option value="true">Yes</option><option value="false" selected>No</option></select></div>
+          <div class="sim-field"><label>ITSA NFR Date (if Yes)</label><input type="date" id="hgb-itsa-date" value="${d.itsaNfrDate || ''}"></div>
+          <div class="sim-field"><label>CQ Submitted</label><select id="hgb-cq"><option value="true">Yes</option><option value="false" selected>No</option></select></div>
+          <div class="sim-field"><label>CQ Date (if Yes)</label><input type="date" id="hgb-cq-date" value="${d.cqDate || ''}"></div>
+          <div class="sim-field"><label>ILM Legal Hold Status</label><select id="hgb-ilm"><option>Cleared</option><option selected>Pending</option><option>Not Applicable</option></select></div>
+          <div class="sim-field"><label>Current Date (Simulation)</label><input type="date" id="hgb-today" value="${d.currentDate || '2026-06-02'}"></div>
+        </div>
+        <div class="sim-actions">
+          <button class="sim-btn info" onclick="loadDemoHGB()">Load Demo Data</button>
+          <button class="sim-btn primary" onclick="simulateHGB()">Update & Simulate</button>
+          <button class="sim-btn" onclick="resetHGB()">Reset</button>
+        </div>
+      </div>
+      <div class="sim-result" id="hgb-result" style="display:none"></div>
+      ${renderDocList('hgb')}
+    `;
+  }
+
+  if (uc === 'fcc') {
+    const d = docs.fcc || {};
+    container.innerHTML = `
+      <div class="sim-form">
+        <div class="sim-form-title">FCC-004 — Forecasted Cost Overrun</div>
+        <div class="sim-form-grid">
+          <div class="sim-field"><label>Market</label><select id="fcc-market">${marketOptions(d.market)}</select></div>
+          <div class="sim-field"><label>Approved Budget (USD)</label><input type="number" id="fcc-budget" value="${d.approvedBudget || 650000}"></div>
+          <div class="sim-field"><label>Current Spend (USD)</label><input type="number" id="fcc-spend" value="${d.currentSpend || 280000}"></div>
+          <div class="sim-field"><label>Milestone Completion %</label><input type="number" id="fcc-completion" value="${d.milestoneCompletion || 35}"></div>
+          <div class="sim-field"><label>Expected Delivery Date</label><input type="date" id="fcc-delivery" value="${d.expectedDelivery || '2026-09-15'}"></div>
+          <div class="sim-field"><label>Original Expected Delivery</label><input type="date" id="fcc-original" value="${d.originalExpectedDelivery || '2026-08-04'}"></div>
+          <div class="sim-field"><label>Monthly Burn Rate (USD)</label><input type="number" id="fcc-burn" value="${d.monthlyBurnRate || 35000}"></div>
+          <div class="sim-field"><label>Vendor Extension Penalty (USD)</label><input type="number" id="fcc-penalty" value="${d.vendorExtensionPenalty || 15000}"></div>
+          <div class="sim-field"><label>Auto-Renewal Trigger (Days)</label><input type="number" id="fcc-renewal" value="${d.autoRenewalTriggerDays || 30}"></div>
+        </div>
+        <div class="sim-actions">
+          <button class="sim-btn info" onclick="loadDemoFCC()">Load Demo Data</button>
+          <button class="sim-btn primary" onclick="simulateFCC()">Update & Simulate</button>
+          <button class="sim-btn" onclick="resetFCC()">Reset</button>
+        </div>
+      </div>
+      <div class="sim-result" id="fcc-result" style="display:none"></div>
+      ${renderDocList('fcc')}
+    `;
+  }
+}
+
+function renderDocList(uc) {
+  const docs = {
+    cmc: [
+      { name: 'Dependency Matrix', icon: 'matrix', source: 'Confluence', desc: 'Defines upstream–downstream market milestone relationships and current status flags. Triggers cascade detection when an upstream milestone is delayed or blocked.', fields: ['upstreamMarket', 'downstreamMarket', 'milestoneStatus', 'delayDays'] },
+      { name: 'Milestone Tracker', icon: 'tracker', source: 'MS Project', desc: 'Tracks milestone dates, delays, and completion status across all markets. Provides the baseline schedule against which slippage is measured.', fields: ['milestoneDate', 'completionPct', 'ragStatus', 'lastUpdated'] },
+      { name: 'Jira Epic Status', icon: 'ticket', source: 'Jira', desc: 'Real-time Agile status from Jira epics, including story point completion and sprint velocity. Used to cross-check milestone progress against actual delivery.', fields: ['epicKey', 'storyPoints', 'sprintVelocity', 'status'] },
+      { name: 'Resource Allocation Register', icon: 'resource', source: 'SharePoint', desc: 'Formal register assigning SRE, Architecture Review Board, and MS COE resources to each market initiative. Enables resource contention detection.', fields: ['resourceName', 'market', 'allocationPct', 'capacity'] },
+      { name: 'Resource Queue', icon: 'resource', source: 'ServiceNow', desc: 'Live queue of pending resource requests with wait times. Used to calculate resource bottleneck severity and queue depth.', fields: ['requestId', 'waitDays', 'priority', 'resourceType'] }
+    ],
+    bvm: [
+      { name: 'Apptio / Clarity', icon: 'financial', source: 'Apptio', desc: 'Financial management platform providing approved budgets, actual spend, and burn-rate forecasts at the market level.', fields: ['approvedBudget', 'actualSpend', 'burnRate', 'forecast'] },
+      { name: 'GPDM', icon: 'tracker', source: 'GPDM Portal', desc: 'Global Project Delivery Model tracker capturing planned vs. actual milestone completion percentages and delivery trajectory.', fields: ['plannedCompletion', 'actualCompletion', 'milestoneCount', 'deliveryDate'] },
+      { name: 'Jira Epic / Story', icon: 'ticket', source: 'Jira', desc: 'Agile delivery data including story points completed, velocity trends, and epic-level progress mapped to financial milestones.', fields: ['epicKey', 'storyPointsDone', 'velocity', 'sprintCount'] },
+      { name: 'Demise Monitoring List', icon: 'checklist', source: 'Confluence', desc: 'Inventory of application demise targets with sunset dates, decommission milestones, and associated cost savings tracking.', fields: ['appName', 'sunsetDate', 'decomMilestone', 'savings'] }
+    ],
+    hgb: [
+      { name: 'ServiceNow', icon: 'ticket', source: 'ServiceNow', desc: 'IT service management platform tracking change requests, RFCs, and approval workflows. Provides gate status and approval timestamps.', fields: ['changeRequest', 'rfcId', 'approvalStatus', 'workflowState'] },
+      { name: 'SLM RMS', icon: 'resource', source: 'SLM Portal', desc: 'Service Lifecycle Management Risk Management System. Tracks risk register entries, mitigations, and residual risk scores per market.', fields: ['riskId', 'likelihood', 'impact', 'mitigationStatus'] },
+      { name: 'App Demise 10-Milestone Checklist', icon: 'checklist', source: 'Confluence', desc: 'Structured checklist of the ten mandatory milestones for application decommissioning, from initiation through final archival.', fields: ['milestoneId', 'completionDate', 'gateStatus', 'evidenceLink'] },
+      { name: 'Tier 1 Uplift DCP Tracker', icon: 'tracker', source: 'DCP Portal', desc: 'Design Checkpoint tracker for Tier 1 application uplift projects, capturing DCP submission, review, and approval gates.', fields: ['dcpId', 'submissionDate', 'reviewStatus', 'approvalDate'] }
+    ],
+    fcc: [
+      { name: 'Demise Monitoring List', icon: 'checklist', source: 'Confluence', desc: 'Application demise inventory with target decommission dates, milestone costs, and projected savings. Used to baseline and forecast total programme cost.', fields: ['appName', 'targetDate', 'milestoneCost', 'projectedSavings'] },
+      { name: 'Apptio / Clarity', icon: 'financial', source: 'Apptio', desc: 'Financial platform providing actual spend, committed costs, and forecasted burn through programme end. Enables variance and overrun calculation.', fields: ['actualSpend', 'committedCost', 'forecastedBurn', 'variance'] },
+      { name: 'Jira', icon: 'ticket', source: 'Jira', desc: 'Delivery progress from Jira epics and stories, mapped to milestone cost baselines to detect velocity–spend mismatches.', fields: ['epicProgress', 'storyCount', 'velocity', 'costBaseline'] },
+      { name: 'Vendor Contracts', icon: 'contract', source: 'Contract DB', desc: 'Contractual terms including auto-renewal clauses, extension penalties, and notice periods. Triggers cost-overrun alerts when delivery slips into renewal windows.', fields: ['contractId', 'renewalDate', 'penaltyAmount', 'noticePeriod'] }
+    ]
+  }[uc] || [];
+
+  const iconSvgs = {
+    matrix: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,
+    tracker: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+    ticket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M7 12h10M7 8h5M7 16h3"/></svg>`,
+    resource: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    financial: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+    checklist: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+    contract: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`
+  };
+
+  const docIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+
+  return `
+    <div class="doc-list">
+      <div class="doc-list-header">
+        ${docIconSvg}
+        <span class="doc-list-title">Input Documents</span>
+        <span class="doc-list-count">${docs.length}</span>
+      </div>
+      ${docs.map((d, i) => `
+        <div class="doc-item">
+          <div class="doc-item-header" onclick="toggleDocItem(this)">
+            <div class="doc-icon-wrap ${d.icon}">${iconSvgs[d.icon] || docIconSvg}</div>
+            <span class="doc-item-name">${d.name}</span>
+            <span class="doc-item-source">${d.source}</span>
+            <span class="doc-arrow">▶</span>
+          </div>
+          <div class="doc-item-body" id="doc-body-${uc}-${i}">
+            <div class="doc-body-desc">${d.desc}</div>
+            <div class="doc-body-fields-title">Fields Used by Trigger Engine</div>
+            <div class="doc-body-fields">
+              ${d.fields.map(f => `<span class="doc-body-field-tag">${f}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function toggleDocItem(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  // Close all siblings in this list
+  const list = header.closest('.doc-list');
+  if (list) {
+    list.querySelectorAll('.doc-item-body').forEach(b => b.classList.remove('open'));
+    list.querySelectorAll('.doc-item-header').forEach(h => h.classList.remove('open'));
+  }
+  if (!isOpen) {
+    body.classList.add('open');
+    header.classList.add('open');
+  }
+}
+
+function marketOptions(selected, excludeUpstream) {
+  const mkts = ['Philippines','Vietnam','Indonesia','ASP','HK','India','China'];
+  return mkts.map(m => `<option value="${m}" ${m === selected ? 'selected' : ''}>${m}</option>`).join('');
+}
+
+// ============================================
+// SIMULATOR ACTIONS — CMC
+// ============================================
+function loadDemoCMC() {
+  state.simDocs.cmc = {
+    upstreamMarket: 'India', upstreamStatus: 'Delayed', upstreamDelayDays: 5,
+    downstreamMarket: 'HK', downstreamExpectedDelivery: '2026-11-15',
+    downstreamLastUpdated: '2026-05-28', downstreamRag: 'Green'
+  };
+  renderManagerTab('cmc');
+  showToast('CMC-001 demo data loaded');
+}
+function simulateCMC() {
+  state.simDocs.cmc = {
+    upstreamMarket: $('#cmc-up-market').value,
+    upstreamStatus: $('#cmc-up-status').value,
+    upstreamDelayDays: parseInt($('#cmc-up-delay').value) || 0,
+    downstreamMarket: $('#cmc-ds-market').value,
+    downstreamExpectedDelivery: $('#cmc-ds-delivery').value,
+    downstreamLastUpdated: $('#cmc-ds-updated').value,
+    downstreamRag: $('#cmc-ds-rag').value
+  };
+  refreshDashboard();
+  const alert = state.alerts.find(a => a.type === 'CMC');
+  showSimResult('cmc', alert, 'Widget A (Dependency Map)');
+}
+function resetCMC() {
+  state.simDocs.cmc = {};
+  renderManagerTab('cmc');
+  refreshDashboard();
+  showToast('CMC-001 reset');
+}
+
+// ============================================
+// SIMULATOR ACTIONS — BVM
+// ============================================
+function loadDemoBVM() {
+  state.simDocs.bvm = {
+    market: 'Vietnam', approvedBudget: 400000, currentSpend: 208000, monthlyBurnRate: 42000,
+    plannedCompletion: 45, actualCompletion: 28, baselineCostPerMilestone: 11000
+  };
+  renderManagerTab('bvm');
+  showToast('BVM-002 demo data loaded');
+}
+function simulateBVM() {
+  state.simDocs.bvm = {
+    market: $('#bvm-market').value,
+    approvedBudget: parseInt($('#bvm-budget').value) || 0,
+    currentSpend: parseInt($('#bvm-spend').value) || 0,
+    monthlyBurnRate: parseInt($('#bvm-burn').value) || 0,
+    plannedCompletion: parseInt($('#bvm-planned').value) || 0,
+    actualCompletion: parseInt($('#bvm-actual').value) || 0,
+    baselineCostPerMilestone: parseInt($('#bvm-baseline').value) || 0
+  };
+  refreshDashboard();
+  const alert = state.alerts.find(a => a.type === 'BVM');
+  showSimResult('bvm', alert, 'Widget B (Burn vs Velocity)');
+}
+function resetBVM() {
+  state.simDocs.bvm = {};
+  renderManagerTab('bvm');
+  refreshDashboard();
+  showToast('BVM-002 reset');
+}
+
+// ============================================
+// SIMULATOR ACTIONS — HGB
+// ============================================
+function loadDemoHGB() {
+  state.simDocs.hgb = {
+    market: 'Indonesia', projectType: 'App Demise', expectedDelivery: '2026-10-31',
+    itsaNfrCreated: false, itsaNfrDate: '', cqSubmitted: false, cqDate: '',
+    ilmStatus: 'Pending', currentDate: '2026-06-02'
+  };
+  renderManagerTab('hgb');
+  showToast('HGB-003 demo data loaded');
+}
+function simulateHGB() {
+  state.simDocs.hgb = {
+    market: $('#hgb-market').value,
+    projectType: $('#hgb-type').value,
+    expectedDelivery: $('#hgb-delivery').value,
+    itsaNfrCreated: $('#hgb-itsa').value === 'true',
+    itsaNfrDate: $('#hgb-itsa-date').value,
+    cqSubmitted: $('#hgb-cq').value === 'true',
+    cqDate: $('#hgb-cq-date').value,
+    ilmStatus: $('#hgb-ilm').value,
+    currentDate: $('#hgb-today').value
+  };
+  refreshDashboard();
+  const alert = state.alerts.find(a => a.type === 'HGB');
+  showSimResult('hgb', alert, 'Widget C (Gate Tower)');
+}
+function resetHGB() {
+  state.simDocs.hgb = {};
+  renderManagerTab('hgb');
+  refreshDashboard();
+  showToast('HGB-003 reset');
+}
+
+// ============================================
+// SIMULATOR ACTIONS — FCC
+// ============================================
+function loadDemoFCC() {
+  state.simDocs.fcc = {
+    market: 'ASP', approvedBudget: 650000, currentSpend: 280000, milestoneCompletion: 35,
+    expectedDelivery: '2026-09-15', originalExpectedDelivery: '2026-08-04',
+    monthlyBurnRate: 35000, vendorExtensionPenalty: 15000, autoRenewalTriggerDays: 30
+  };
+  renderManagerTab('fcc');
+  showToast('FCC-004 demo data loaded');
+}
+function simulateFCC() {
+  state.simDocs.fcc = {
+    market: $('#fcc-market').value,
+    approvedBudget: parseInt($('#fcc-budget').value) || 0,
+    currentSpend: parseInt($('#fcc-spend').value) || 0,
+    milestoneCompletion: parseInt($('#fcc-completion').value) || 0,
+    expectedDelivery: $('#fcc-delivery').value,
+    originalExpectedDelivery: $('#fcc-original').value,
+    monthlyBurnRate: parseInt($('#fcc-burn').value) || 0,
+    vendorExtensionPenalty: parseInt($('#fcc-penalty').value) || 0,
+    autoRenewalTriggerDays: parseInt($('#fcc-renewal').value) || 0
+  };
+  refreshDashboard();
+  const alert = state.alerts.find(a => a.type === 'FCC');
+  showSimResult('fcc', alert, 'Widget D (Overrun Gauge)');
+}
+function resetFCC() {
+  state.simDocs.fcc = {};
+  renderManagerTab('fcc');
+  refreshDashboard();
+  showToast('FCC-004 reset');
+}
+
+function showSimResult(uc, alert, widgets) {
+  const el = $(`#${uc}-result`);
+  if (!el) return;
+  el.style.display = 'block';
+  const sevClass = alert ? (alert.severity === 'red' ? 'red' : 'amber') : 'green';
+  const sevText = alert ? (alert.severity === 'red' ? '🔴 Red' : '🟡 Amber') : '🟢 None';
+  el.innerHTML = `
+    <div class="sim-result-title">Simulation Result</div>
+    <div class="sim-result-row"><span class="sim-result-label">Alert Triggered?</span><span class="sim-result-value ${sevClass}">${alert ? 'YES' : 'NO'}</span></div>
+    <div class="sim-result-row"><span class="sim-result-label">Severity</span><span class="sim-result-value ${sevClass}">${sevText}</span></div>
+    <div class="sim-result-row"><span class="sim-result-label">Widgets Affected</span><span class="sim-result-value">${widgets}</span></div>
+    ${alert ? `
+    <div class="sim-preview"><div class="sim-preview-title">L1 Preview</div><div class="sim-preview-text">${alert.l1.summary}</div></div>
+    <div class="sim-preview"><div class="sim-preview-title">L4 Preview</div><div class="sim-preview-text">${alert.l4.summary}</div></div>
+    ` : '<div class="sim-preview"><div class="sim-preview-text">No alert triggered. All thresholds within acceptable range.</div></div>'}
+  `;
+}
+
+// ============================================
+// DASHBOARD REFRESH
+// ============================================
+function refreshDashboard() {
+  state.alerts = runTriggers(state.simDocs);
+  state.markets = buildMarkets(state.simDocs);
+  state.gates = buildGates(state.simDocs);
+  state.burnSeries = buildBurnSeries(state.simDocs);
+  state.forecastData = buildForecastData(state.simDocs);
+  const net = buildNetwork(state.simDocs);
+  state.networkNodes = net.nodes;
+  state.networkDeps = net.deps;
+  renderAll();
+  showToast('Dashboard updated from simulated input documents');
+}
+
+function renderAll() {
+  renderNetworkGraph();
+  renderBurnChart();
+  renderTower();
+  renderForecastGauge();
+  updateSummaryCards();
+  updateAlertBadges();
+}
+
+// ============================================
+// DEMO MODE
+// ============================================
+function startDemoMode() {
+  if (state.demoInterval) clearInterval(state.demoInterval);
+  const scenarios = [
+    () => { openManager(); renderManagerTab('cmc'); loadDemoCMC(); simulateCMC(); showToast('Demo: CMC-001 India→HK cascade'); },
+    () => { renderManagerTab('bvm'); loadDemoBVM(); simulateBVM(); showToast('Demo: BVM-002 Vietnam burn mismatch'); },
+    () => { renderManagerTab('hgb'); loadDemoHGB(); simulateHGB(); showToast('Demo: HGB-003 Indonesia gate breach'); },
+    () => { renderManagerTab('fcc'); loadDemoFCC(); simulateFCC(); showToast('Demo: FCC-004 ASP forecasted overrun'); },
+    () => { closeManager(); showToast('Demo: Closing Input Doc Manager'); }
+  ];
+  let idx = 0;
+  scenarios[idx]();
+  idx = 1;
+  state.demoInterval = setInterval(() => {
+    scenarios[idx]();
+    idx = (idx + 1) % scenarios.length;
+  }, 15000);
+}
+
+function stopDemoMode() {
+  if (state.demoInterval) { clearInterval(state.demoInterval); state.demoInterval = null; }
+}
+
+// ============================================
+// EVENT BINDINGS
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+  // Initialize default sim docs
+  state.simDocs = getDefaultSimDocs();
+  refreshDashboard();
+
+  // Auto-open onboarding modal on first visit
+  let skipOnboarding = false;
+  try { skipOnboarding = localStorage.getItem('cmri_skip_onboarding') === '1'; } catch(e) {}
+  if (!skipOnboarding) {
+    setTimeout(() => {
+      openManager();
+      showToast('👋 Welcome! Review input documents, then launch the dashboard.');
+    }, 600);
+  }
+
+  // Filters
+  $('#filter-market').addEventListener('change', (e) => { state.marketFilter = e.target.value; renderAll(); });
+  $('#filter-type').addEventListener('change', (e) => { state.typeFilter = e.target.value; renderAll(); });
+
+  // Refresh
+  $('#btn-refresh').addEventListener('click', () => {
+    ['#loading-a','#loading-b','#loading-c','#loading-d'].forEach(sel => $(sel).classList.add('active'));
+    setTimeout(() => {
+      ['#loading-a','#loading-b','#loading-c','#loading-d'].forEach(sel => $(sel).classList.remove('active'));
+      $('#last-updated').textContent = new Date().toISOString().slice(0,16).replace('T',' ') + ' UTC';
+      refreshDashboard();
+    }, 1500);
+  });
+
+  // Export
+  $('#btn-export').addEventListener('click', () => { window.print(); showToast('Print dialog opened'); });
+
+  // Input Doc Manager
+  $('#btn-input-docs').addEventListener('click', openManager);
+  $('#manager-close').addEventListener('click', closeManager);
+  $('#manager-overlay').addEventListener('click', closeManager);
+
+  $$('.manager-tab').forEach(tab => {
+    tab.addEventListener('click', () => renderManagerTab(tab.dataset.uc));
+  });
+
+  // Widget badges → open corresponding alert panel
+  const badgeAlertMap = { a: 'CMC', b: 'BVM', c: 'HGB', d: 'FCC' };
+  Object.entries(badgeAlertMap).forEach(([widget, type]) => {
+    const badge = $(`#badge-${widget}`);
+    if (badge) {
+      badge.addEventListener('click', () => {
+        const alert = (state.alerts || []).find(a => a.type === type && !state.resolvedAlerts.has(a.id));
+        if (alert) openAlertPanel(alert.id);
+        else showToast(`No active ${type} alert currently`);
+      });
+    }
+  });
+
+  // Demo mode
+  $('#demo-mode').addEventListener('change', (e) => {
+    state.demoMode = e.target.checked;
+    if (state.demoMode) startDemoMode();
+    else stopDemoMode();
+  });
+
+  // Summary card clicks
+  $$('.summary-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const filter = card.dataset.filter;
+      if (filter === 'markets') { state.marketFilter = 'Vietnam'; $('#filter-market').value = 'Vietnam'; }
+      if (filter === 'budget') { state.marketFilter = 'Vietnam'; $('#filter-market').value = 'Vietnam'; }
+      if (filter === 'gates') { state.gateFilter = 'all'; $('#filter-gate-type').value = 'all'; }
+      if (filter === 'overrun') { state.marketFilter = 'ASP'; $('#filter-market').value = 'ASP'; }
+      renderAll();
+      showToast(`Filtered for ${filter} view`);
+    });
+  });
+
+  // Widget A toggles
+  $('#toggle-critical').addEventListener('click', () => {
+    state.showCriticalOnly = false;
+    $('#toggle-critical').classList.add('active');
+    $('#toggle-critical-only').classList.remove('active');
+    renderNetworkGraph();
+  });
+  $('#toggle-critical-only').addEventListener('click', () => {
+    state.showCriticalOnly = true;
+    $('#toggle-critical-only').classList.add('active');
+    $('#toggle-critical').classList.remove('active');
+    renderNetworkGraph();
+  });
+
+  // Reset Zoom
+  $('#btn-reset-zoom').addEventListener('click', () => {
+    state.svgZoom = 1;
+    state.svgPanX = 0;
+    state.svgPanY = 0;
+    renderNetworkGraph();
+    showToast('Zoom reset');
+  });
+
+  // Widget B toggles
+  $('#toggle-pct').addEventListener('click', () => {
+    state.showDollarValue = false;
+    $('#toggle-pct').classList.add('active');
+    $('#toggle-val').classList.remove('active');
+    renderBurnChart();
+  });
+  $('#toggle-val').addEventListener('click', () => {
+    state.showDollarValue = true;
+    $('#toggle-pct').classList.remove('active');
+    $('#toggle-val').classList.add('active');
+    renderBurnChart();
+  });
+
+  // Widget C filters/sort
+  $('#filter-gate-type').addEventListener('change', (e) => { state.gateFilter = e.target.value; renderTower(); });
+  $('#sort-date').addEventListener('click', () => { state.gateSort = 'date'; updateSortToggles(); renderTower(); });
+  $('#sort-sev').addEventListener('click', () => { state.gateSort = 'severity'; updateSortToggles(); renderTower(); });
+  $('#sort-market').addEventListener('click', () => { state.gateSort = 'market'; updateSortToggles(); renderTower(); });
+
+  function updateSortToggles() {
+    ['date','sev','market'].forEach(k => {
+      const el = $(`#sort-${k}`);
+      const val = k === 'sev' ? 'severity' : k;
+      el.classList.toggle('active', state.gateSort === val);
+    });
+  }
+
+  // Widget D toggles
+  $('#toggle-overrun-pct').addEventListener('click', () => {
+    state.showForecastCost = false;
+    $('#toggle-overrun-pct').classList.add('active');
+    $('#toggle-forecast-cost').classList.remove('active');
+    renderForecastGauge();
+  });
+  $('#toggle-forecast-cost').addEventListener('click', () => {
+    state.showForecastCost = true;
+    $('#toggle-overrun-pct').classList.remove('active');
+    $('#toggle-forecast-cost').classList.add('active');
+    renderForecastGauge();
+  });
+
+  // Alert Detail Panel
+  $('#panel-close').addEventListener('click', closeAlertPanel);
+  $('#overlay-backdrop').addEventListener('click', closeAlertPanel);
+
+  // Market Personnel Panel
+  $('#market-panel-close').addEventListener('click', closeMarketPanel);
+  $('#market-panel-overlay').addEventListener('click', closeMarketPanel);
+  $('#mp-close-btn').addEventListener('click', closeMarketPanel);
+
+  $$('.panel-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      $$('.panel-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderPanelTab(tab.dataset.tab);
+    });
+  });
+
+  $('#btn-download').addEventListener('click', () => showToast('Evidence PDF downloaded'));
+  $('#btn-notify').addEventListener('click', () => showToast('Owner notified via email'));
+  $('#btn-escalate').addEventListener('click', () => {
+    if (state.activeAlert) showToast(`Alert ${state.activeAlert.id} escalated to Programme Director`);
+  });
+
+  // Alert bell
+  $('#alert-bell').addEventListener('click', () => {
+    const firstAlert = (state.alerts || []).find(a => !state.resolvedAlerts.has(a.id));
+    if (firstAlert) openAlertPanel(firstAlert.id);
+  });
+});
+</script>
+</body>
+</html>

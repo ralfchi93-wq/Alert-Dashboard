@@ -1,0 +1,60 @@
+{
+  "document_name": "SLM RMS — Capability Questionnaire Submissions",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "SLM RMS (Request Management System)",
+  "submissions": [
+    {
+      "cq_id": "CQ-2026-PH-001",
+      "market": "Philippines",
+      "project_type": "App Demise",
+      "submission_date": "2026-01-25",
+      "status": "Approved",
+      "submitted_by": "Maria Santos",
+      "approved_date": "2026-02-05",
+      "approver": "Architecture Review Board"
+    },
+    {
+      "cq_id": "CQ-2026-VN-001",
+      "market": "Vietnam",
+      "project_type": "App Demise",
+      "submission_date": null,
+      "status": "Draft",
+      "submitted_by": null,
+      "approved_date": null,
+      "approver": null,
+      "risk_note": "Template downloaded but not localized for hosting-country approvals."
+    },
+    {
+      "cq_id": "CQ-2026-ID-001",
+      "market": "Indonesia",
+      "project_type": "Tier 1 Uplift",
+      "submission_date": "2026-05-20",
+      "status": "Pending Review",
+      "submitted_by": "Budi Raharjo",
+      "approved_date": null,
+      "approver": "SLM RMS Reviewer"
+    },
+    {
+      "cq_id": "CQ-2026-ASP-001",
+      "market": "ASP",
+      "project_type": "Tier 1 Uplift",
+      "submission_date": null,
+      "status": "Not Submitted",
+      "submitted_by": null,
+      "approved_date": null,
+      "approver": null,
+      "risk_note": "T-14 breached. CQ owner on PTO until 2026-06-05. No delegate assigned."
+    },
+    {
+      "cq_id": "CQ-2026-HK-001",
+      "market": "HK",
+      "project_type": "Tier 1 Uplift",
+      "submission_date": null,
+      "status": "Not Started",
+      "submitted_by": null,
+      "approved_date": null,
+      "approver": null
+    }
+  ]
+}

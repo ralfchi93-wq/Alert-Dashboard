@@ -1,0 +1,79 @@
+{
+  "document_name": "GPDM Resource Allocation",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "GPDM (Global Project Delivery Model)",
+  "allocation_period": "2026-Q2",
+  "markets": [
+    {
+      "market": "Philippines",
+      "fte_total": 8.5,
+      "roles": {
+        "delivery_lead": 1.0,
+        "solution_architect": 1.0,
+        "developer": 4.0,
+        "tester": 1.5,
+        "business_analyst": 1.0
+      },
+      "allocated_hours": 2800,
+      "actual_hours": 2950,
+      "utilization_pct": 105.4
+    },
+    {
+      "market": "Vietnam",
+      "fte_total": 12.0,
+      "roles": {
+        "delivery_lead": 1.0,
+        "solution_architect": 1.5,
+        "developer": 5.5,
+        "tester": 2.5,
+        "business_analyst": 1.5
+      },
+      "allocated_hours": 2800,
+      "actual_hours": 2100,
+      "utilization_pct": 75.0
+    },
+    {
+      "market": "Indonesia",
+      "fte_total": 6.0,
+      "roles": {
+        "delivery_lead": 1.0,
+        "solution_architect": 0.5,
+        "developer": 3.0,
+        "tester": 1.0,
+        "business_analyst": 0.5
+      },
+      "allocated_hours": 2400,
+      "actual_hours": 950,
+      "utilization_pct": 39.6
+    },
+    {
+      "market": "ASP",
+      "fte_total": 10.0,
+      "roles": {
+        "delivery_lead": 1.0,
+        "solution_architect": 1.0,
+        "developer": 4.5,
+        "tester": 2.0,
+        "business_analyst": 1.5
+      },
+      "allocated_hours": 3600,
+      "actual_hours": 1500,
+      "utilization_pct": 41.7
+    },
+    {
+      "market": "HK",
+      "fte_total": 5.0,
+      "roles": {
+        "delivery_lead": 1.0,
+        "solution_architect": 0.5,
+        "developer": 2.0,
+        "tester": 1.0,
+        "business_analyst": 0.5
+      },
+      "allocated_hours": 3200,
+      "actual_hours": 1850,
+      "utilization_pct": 57.8
+    }
+  ]
+}

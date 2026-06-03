@@ -1,0 +1,64 @@
+{
+  "document_name": "ServiceNow — ITSA NFR Tickets",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "ServiceNow",
+  "tickets": [
+    {
+      "ticket_number": "ITSA-2026-PH-001",
+      "market": "Philippines",
+      "project_type": "App Demise",
+      "creation_date": "2026-01-20",
+      "status": "Closed",
+      "retired_flag": true,
+      "nfr_type": "Infrastructure Decommission",
+      "assigned_to": "Maria Santos",
+      "closure_date": "2026-04-25"
+    },
+    {
+      "ticket_number": "ITSA-2026-VN-001",
+      "market": "Vietnam",
+      "project_type": "App Demise",
+      "creation_date": "2026-03-10",
+      "status": "In Progress",
+      "retired_flag": false,
+      "nfr_type": "Application Retirement",
+      "assigned_to": "Le T. Nguyen",
+      "closure_date": null
+    },
+    {
+      "ticket_number": "ITSA-2026-ID-001",
+      "market": "Indonesia",
+      "project_type": "App Demise",
+      "creation_date": "2026-04-15",
+      "status": "In Progress",
+      "retired_flag": false,
+      "nfr_type": "Application Retirement",
+      "assigned_to": "Budi Raharjo",
+      "closure_date": null
+    },
+    {
+      "ticket_number": "ITSA-2026-ASP-001",
+      "market": "ASP",
+      "project_type": "App Demise",
+      "creation_date": null,
+      "status": "Not Created",
+      "retired_flag": false,
+      "nfr_type": "Application Retirement",
+      "assigned_to": null,
+      "closure_date": null,
+      "risk_note": "T-29 to M8 gate. ITSA Jira NOT created in GDTDTOP."
+    },
+    {
+      "ticket_number": "ITSA-2026-HK-001",
+      "market": "HK",
+      "project_type": "App Demise",
+      "creation_date": "2026-05-01",
+      "status": "Open",
+      "retired_flag": false,
+      "nfr_type": "Infrastructure Migration",
+      "assigned_to": "David Lau",
+      "closure_date": null
+    }
+  ]
+}

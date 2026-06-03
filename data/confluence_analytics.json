@@ -1,0 +1,91 @@
+{
+  "document_name": "Confluence Page Analytics",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Confluence Cloud Analytics",
+  "reporting_period": "Last 30 Days",
+  "pages": [
+    {
+      "page_id": "CONF-001",
+      "page_title": "App Demise Playbook — Philippines Pilot",
+      "template_type": "Project Charter Template",
+      "views": 245,
+      "downloads": 18,
+      "unique_viewers": 12
+    },
+    {
+      "page_id": "CONF-002",
+      "page_title": "App Demise Playbook — Vietnam Localization Guide",
+      "template_type": "Project Charter Template",
+      "views": 12,
+      "downloads": 1,
+      "unique_viewers": 3,
+      "risk_note": "Only 1 download within 14 days of VN kick-off (2026-03-01)."
+    },
+    {
+      "page_id": "CONF-003",
+      "page_title": "App Demise Playbook — Indonesia",
+      "template_type": "Project Charter Template",
+      "views": 89,
+      "downloads": 8,
+      "unique_viewers": 6
+    },
+    {
+      "page_id": "CONF-004",
+      "page_title": "App Demise Playbook — ASP",
+      "template_type": "Project Charter Template",
+      "views": 56,
+      "downloads": 5,
+      "unique_viewers": 4
+    },
+    {
+      "page_id": "CONF-005",
+      "page_title": "App Demise Playbook — HK",
+      "template_type": "Project Charter Template",
+      "views": 34,
+      "downloads": 3,
+      "unique_viewers": 3
+    },
+    {
+      "page_id": "CONF-006",
+      "page_title": "CQ Template — Standard",
+      "template_type": "CQ Template",
+      "views": 178,
+      "downloads": 14,
+      "unique_viewers": 9
+    },
+    {
+      "page_id": "CONF-007",
+      "page_title": "CQ Template — Vietnam Localized",
+      "template_type": "CQ Template",
+      "views": 3,
+      "downloads": 0,
+      "unique_viewers": 1,
+      "risk_note": "0 downloads within 14 days of VN kick-off."
+    },
+    {
+      "page_id": "CONF-008",
+      "page_title": "ITSA NFR Checklist",
+      "template_type": "ITSA NFR Checklist",
+      "views": 112,
+      "downloads": 10,
+      "unique_viewers": 7
+    },
+    {
+      "page_id": "CONF-009",
+      "page_title": "SOX Control Matrix Template",
+      "template_type": "SOX Control Matrix",
+      "views": 67,
+      "downloads": 6,
+      "unique_viewers": 5
+    },
+    {
+      "page_id": "CONF-010",
+      "page_title": "ILM Legal Hold Procedure",
+      "template_type": "ILM Legal Hold Procedure",
+      "views": 45,
+      "downloads": 4,
+      "unique_viewers": 4
+    }
+  ]
+}

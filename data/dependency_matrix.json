@@ -1,0 +1,54 @@
+{
+  "document_name": "Inter-Market Dependency Matrix",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Excel / SharePoint",
+  "dependencies": [
+    {
+      "dependency_id": "DEP-001",
+      "upstream_market": "Philippines",
+      "downstream_market": "Vietnam",
+      "dependency_type": "Baseline Reference",
+      "deliverable": "Reusable templates, cost benchmarks, WBS structure",
+      "upstream_status": "Complete",
+      "downstream_status": "In Progress",
+      "health": "Green",
+      "last_sync": "2026-05-20T10:00:00Z"
+    },
+    {
+      "dependency_id": "DEP-002",
+      "upstream_market": "Indonesia",
+      "downstream_market": "ASP",
+      "dependency_type": "M2 Handoff",
+      "deliverable": "ILM legal hold procedure, SOX control documentation",
+      "upstream_status": "In Progress",
+      "downstream_status": "Awaiting",
+      "health": "Green",
+      "last_sync": "2026-06-01T08:00:00Z"
+    },
+    {
+      "dependency_id": "DEP-003",
+      "upstream_market": "ASP",
+      "downstream_market": "HK",
+      "dependency_type": "ILM Sync",
+      "deliverable": "Data classification results, NFR sign-off",
+      "upstream_status": "At Risk",
+      "downstream_status": "Blocked",
+      "health": "Amber",
+      "last_sync": "2026-05-28T14:30:00Z",
+      "risk_note": "ASP M8 ITSA delay may cascade to HK M3 start"
+    },
+    {
+      "dependency_id": "DEP-004",
+      "upstream_market": "HK",
+      "downstream_market": "Vietnam",
+      "dependency_type": "M3 Dependency",
+      "deliverable": "Hosting-country approval template, localized CQ",
+      "upstream_status": "Blocked",
+      "downstream_status": "Delayed",
+      "health": "Red",
+      "last_sync": "2026-05-30T16:00:00Z",
+      "risk_note": "HK Epic GDTDTOP-8842 blocked. Vietnam downstream has not updated Expected Delivery in 52h and RAG is still Green."
+    }
+  ]
+}

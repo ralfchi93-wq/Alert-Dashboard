@@ -1,0 +1,55 @@
+{
+  "document_name": "Local Team Checklist — Completion Method Survey",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "SurveyMonkey / MS Forms",
+  "survey_period": "2026-05-15 to 2026-06-01",
+  "markets": [
+    {
+      "market": "Philippines",
+      "responses": 8,
+      "checklist_completion_method": "Prefilled",
+      "prefilled_template_usage_pct": 95,
+      "blank_start_pct": 5,
+      "feedback": "Pilot team used prefilled templates extensively. High satisfaction with reuse model.",
+      "average_time_to_complete_h": 12
+    },
+    {
+      "market": "Vietnam",
+      "responses": 6,
+      "checklist_completion_method": "Blank",
+      "prefilled_template_usage_pct": 15,
+      "blank_start_pct": 85,
+      "feedback": "Templates not localized. Teams found prefilled content irrelevant and started from blank.",
+      "average_time_to_complete_h": 38,
+      "risk_note": "85% blank-start rate indicates reuse failure."
+    },
+    {
+      "market": "Indonesia",
+      "responses": 5,
+      "checklist_completion_method": "Prefilled",
+      "prefilled_template_usage_pct": 80,
+      "blank_start_pct": 20,
+      "feedback": "Good localization of PH templates. Minor adjustments needed for regulatory differences.",
+      "average_time_to_complete_h": 16
+    },
+    {
+      "market": "ASP",
+      "responses": 7,
+      "checklist_completion_method": "Mixed",
+      "prefilled_template_usage_pct": 55,
+      "blank_start_pct": 45,
+      "feedback": "Some templates useful, others required significant rework for multi-region context.",
+      "average_time_to_complete_h": 22
+    },
+    {
+      "market": "HK",
+      "responses": 4,
+      "checklist_completion_method": "Mixed",
+      "prefilled_template_usage_pct": 50,
+      "blank_start_pct": 50,
+      "feedback": "Awaiting M3 handoff before full checklist utilization. Early-stage assessment.",
+      "average_time_to_complete_h": 18
+    }
+  ]
+}

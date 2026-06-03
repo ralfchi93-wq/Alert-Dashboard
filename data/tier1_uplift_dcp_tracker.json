@@ -1,0 +1,63 @@
+{
+  "document_name": "Tier 1 Uplift DCP Tracker",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Confluence / Excel",
+  "tracks": [
+    {
+      "track_id": "DCP-PH-001",
+      "market": "Philippines",
+      "project_type": "Tier 1 Uplift",
+      "rto_validation_date": "N/A",
+      "rpo_validation_date": "N/A",
+      "dr_role_swap_schedule": "N/A",
+      "dcp_completion_pct": 100,
+      "status": "Complete",
+      "notes": "Pilot market. Tier 1 Uplift not applicable."
+    },
+    {
+      "track_id": "DCP-VN-001",
+      "market": "Vietnam",
+      "project_type": "Tier 1 Uplift",
+      "rto_validation_date": null,
+      "rpo_validation_date": null,
+      "dr_role_swap_schedule": null,
+      "dcp_completion_pct": 0,
+      "status": "Not Started",
+      "notes": "Awaiting App Demise M3 completion."
+    },
+    {
+      "track_id": "DCP-ID-001",
+      "market": "Indonesia",
+      "project_type": "Tier 1 Uplift",
+      "rto_validation_date": "2026-05-25",
+      "rpo_validation_date": "2026-05-25",
+      "dr_role_swap_schedule": "2026-08-15",
+      "dcp_completion_pct": 45,
+      "status": "In Progress",
+      "notes": "CQ submitted. Awaiting SLM RMS approval."
+    },
+    {
+      "track_id": "DCP-ASP-001",
+      "market": "ASP",
+      "project_type": "Tier 1 Uplift",
+      "rto_validation_date": "2026-04-20",
+      "rpo_validation_date": "2026-04-22",
+      "dr_role_swap_schedule": "2026-08-10",
+      "dcp_completion_pct": 60,
+      "status": "In Progress",
+      "notes": "CQ overdue. DR Role Swap at risk if CQ not resolved by T-7."
+    },
+    {
+      "track_id": "DCP-HK-001",
+      "market": "HK",
+      "project_type": "Tier 1 Uplift",
+      "rto_validation_date": null,
+      "rpo_validation_date": null,
+      "dr_role_swap_schedule": null,
+      "dcp_completion_pct": 0,
+      "status": "Not Started",
+      "notes": "Awaiting App Demise M3 handoff."
+    }
+  ]
+}

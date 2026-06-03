@@ -1,0 +1,68 @@
+{
+  "document_name": "Tier 1 Uplift Timeline",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "MS Project / Clarity",
+  "wbs_items": [
+    {
+      "wbs_id": "WBS-001",
+      "market": "Philippines",
+      "task_name": "PH App Demise — Pilot Execution",
+      "predecessor": null,
+      "successor": "WBS-002",
+      "planned_start": "2026-01-15",
+      "planned_finish": "2026-04-30",
+      "actual_finish": "2026-05-14",
+      "rag": "Green",
+      "milestone": "M10"
+    },
+    {
+      "wbs_id": "WBS-002",
+      "market": "Vietnam",
+      "task_name": "VN App Demise — M3 Decommission",
+      "predecessor": "WBS-001",
+      "successor": "WBS-003",
+      "planned_start": "2026-03-01",
+      "planned_finish": "2026-09-30",
+      "actual_finish": null,
+      "rag": "Red",
+      "milestone": "M3"
+    },
+    {
+      "wbs_id": "WBS-003",
+      "market": "Indonesia",
+      "task_name": "ID App Demise — M2 Execution",
+      "predecessor": "WBS-002",
+      "successor": "WBS-004",
+      "planned_start": "2026-04-01",
+      "planned_finish": "2026-10-15",
+      "actual_finish": null,
+      "rag": "Green",
+      "milestone": "M2"
+    },
+    {
+      "wbs_id": "WBS-004",
+      "market": "ASP",
+      "task_name": "ASP App Demise — M8 ITSA Gate",
+      "predecessor": "WBS-003",
+      "successor": "WBS-005",
+      "planned_start": "2026-02-15",
+      "planned_finish": "2026-08-20",
+      "actual_finish": null,
+      "rag": "Amber",
+      "milestone": "M8"
+    },
+    {
+      "wbs_id": "WBS-005",
+      "market": "HK",
+      "task_name": "HK App Demise — M3 Infra Migration",
+      "predecessor": "WBS-004",
+      "successor": null,
+      "planned_start": "2026-04-15",
+      "planned_finish": "2026-11-15",
+      "actual_finish": null,
+      "rag": "Amber",
+      "milestone": "M3"
+    }
+  ]
+}

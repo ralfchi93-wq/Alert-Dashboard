@@ -1,0 +1,149 @@
+{
+  "document_name": "Reusable Asset Ledger",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Confluence / Excel",
+  "pilot_baseline_market": "Philippines",
+  "assets": [
+    {
+      "asset_id": "AST-001",
+      "asset_name": "Project Charter Template",
+      "asset_type": "Document",
+      "pilot_basic_effort_h": 8,
+      "pilot_customize_effort_h": 2,
+      "markets": {
+        "Philippines": {"status": "Reused", "basic_effort_h": 8, "customize_effort_h": 2},
+        "Vietnam": {"status": "Rebuilt", "basic_effort_h": 8, "customize_effort_h": 18, "rebuild_reason": "Localization for hosting-country approvals"},
+        "Indonesia": {"status": "Reused", "basic_effort_h": 8, "customize_effort_h": 3},
+        "ASP": {"status": "Customized", "basic_effort_h": 8, "customize_effort_h": 8},
+        "HK": {"status": "Customized", "basic_effort_h": 8, "customize_effort_h": 6}
+      }
+    },
+    {
+      "asset_id": "AST-002",
+      "asset_name": "ITSA NFR Checklist",
+      "asset_type": "Checklist",
+      "pilot_basic_effort_h": 16,
+      "pilot_customize_effort_h": 4,
+      "markets": {
+        "Philippines": {"status": "Reused", "basic_effort_h": 16, "customize_effort_h": 4},
+        "Vietnam": {"status": "Rebuilt", "basic_effort_h": 16, "customize_effort_h": 28, "rebuild_reason": "Missing regulatory appendix"},
+        "Indonesia": {"status": "Reused", "basic_effort_h": 16, "customize_effort_h": 5},
+        "ASP": {"status": "Customized", "basic_effort_h": 16, "customize_effort_h": 10},
+        "HK": {"status": "Customized", "basic_effort_h": 16, "customize_effort_h": 8}
+      }
+    },
+    {
+      "asset_id": "AST-003",
+      "asset_name": "CQ Template",
+      "asset_type": "Document",
+      "pilot_basic_effort_h": 24,
+      "pilot_customize_effort_h": 6,
+      "markets": {
+        "Philippines": {"status": "Reused", "basic_effort_h": 24, "customize_effort_h": 6},
+        "Vietnam": {"status": "Rebuilt", "basic_effort_h": 24, "customize_effort_h": 42, "rebuild_reason": "Not localized for VN hosting-country approvals"},
+        "Indonesia": {"status": "Reused", "basic_effort_h": 24, "customize_effort_h": 7},
+        "ASP": {"status": "Customized", "basic_effort_h": 24, "customize_effort_h": 12},
+        "HK": {"status": "Customized", "basic_effort_h": 24, "customize_effort_h": 10}
+      }
+    },
+    {
+      "asset_id": "AST-004",
+      "asset_name": "SOX Control Matrix",
+      "asset_type": "Spreadsheet",
+      "pilot_basic_effort_h": 40,
+      "pilot_customize_effort_h": 10,
+      "markets": {
+        "Philippines": {"status": "Reused", "basic_effort_h": 40, "customize_effort_h": 10},
+        "Vietnam": {"status": "Customized", "basic_effort_h": 40, "customize_effort_h": 22},
+        "Indonesia": {"status": "Reused", "basic_effort_h": 40, "customize_effort_h": 12},
+        "ASP": {"status": "Customized", "basic_effort_h": 40, "customize_effort_h": 18},
+        "HK": {"status": "Customized", "basic_effort_h": 40, "customize_effort_h": 16}
+      }
+    },
+    {
+      "asset_id": "AST-005",
+      "asset_name": "ILM Legal Hold Procedure",
+      "asset_type": "Document",
+      "pilot_basic_effort_h": 32,
+      "pilot_customize_effort_h": 8,
+      "markets": {
+        "Philippines": {"status": "Reused", "basic_effort_h": 32, "customize_effort_h": 8},
+        "Vietnam": {"status": "Rebuilt", "basic_effort_h": 32, "customize_effort_h": 38, "rebuild_reason": "Legal framework differences"},
+        "Indonesia": {"status": "Reused", "basic_effort_h": 32, "customize_effort_h": 9},
+        "ASP": {"status": "Customized", "basic_effort_h": 32, "customize_effort_h": 14},
+        "HK": {"status": "Customized", "basic_effort_h": 32, "customize_effort_h": 12}
+      }
+    },
+    {
+      "asset_id": "AST-006",
+      "asset_name": "DR Role Swap Runbook",
+      "asset_type": "Document",
+      "pilot_basic_effort_h": 56,
+      "pilot_customize_effort_h": 14,
+      "markets": {
+        "Philippines": {"status": "Reused", "basic_effort_h": 56, "customize_effort_h": 14},
+        "Vietnam": {"status": "Customized", "basic_effort_h": 56, "customize_effort_h": 24},
+        "Indonesia": {"status": "Reused", "basic_effort_h": 56, "customize_effort_h": 16},
+        "ASP": {"status": "Customized", "basic_effort_h": 56, "customize_effort_h": 22},
+        "HK": {"status": "Customized", "basic_effort_h": 56, "customize_effort_h": 20}
+      }
+    },
+    {
+      "asset_id": "AST-007",
+      "asset_name": "WBS Template",
+      "asset_type": "Template",
+      "pilot_basic_effort_h": 12,
+      "pilot_customize_effort_h": 3,
+      "markets": {
+        "Philippines": {"status": "Reused", "basic_effort_h": 12, "customize_effort_h": 3},
+        "Vietnam": {"status": "Customized", "basic_effort_h": 12, "customize_effort_h": 7},
+        "Indonesia": {"status": "Reused", "basic_effort_h": 12, "customize_effort_h": 4},
+        "ASP": {"status": "Reused", "basic_effort_h": 12, "customize_effort_h": 5},
+        "HK": {"status": "Customized", "basic_effort_h": 12, "customize_effort_h": 6}
+      }
+    },
+    {
+      "asset_id": "AST-008",
+      "asset_name": "Test Case Library",
+      "asset_type": "Test Artifact",
+      "pilot_basic_effort_h": 80,
+      "pilot_customize_effort_h": 20,
+      "markets": {
+        "Philippines": {"status": "Reused", "basic_effort_h": 80, "customize_effort_h": 20},
+        "Vietnam": {"status": "Customized", "basic_effort_h": 80, "customize_effort_h": 36},
+        "Indonesia": {"status": "Reused", "basic_effort_h": 80, "customize_effort_h": 22},
+        "ASP": {"status": "Customized", "basic_effort_h": 80, "customize_effort_h": 30},
+        "HK": {"status": "Customized", "basic_effort_h": 80, "customize_effort_h": 28}
+      }
+    },
+    {
+      "asset_id": "AST-009",
+      "asset_name": "Stakeholder RACI Matrix",
+      "asset_type": "Spreadsheet",
+      "pilot_basic_effort_h": 8,
+      "pilot_customize_effort_h": 2,
+      "markets": {
+        "Philippines": {"status": "Reused", "basic_effort_h": 8, "customize_effort_h": 2},
+        "Vietnam": {"status": "Customized", "basic_effort_h": 8, "customize_effort_h": 5},
+        "Indonesia": {"status": "Reused", "basic_effort_h": 8, "customize_effort_h": 3},
+        "ASP": {"status": "Reused", "basic_effort_h": 8, "customize_effort_h": 3},
+        "HK": {"status": "Customized", "basic_effort_h": 8, "customize_effort_h": 4}
+      }
+    },
+    {
+      "asset_id": "AST-010",
+      "asset_name": "Training Deck",
+      "asset_type": "Presentation",
+      "pilot_basic_effort_h": 24,
+      "pilot_customize_effort_h": 6,
+      "markets": {
+        "Philippines": {"status": "Reused", "basic_effort_h": 24, "customize_effort_h": 6},
+        "Vietnam": {"status": "Customized", "basic_effort_h": 24, "customize_effort_h": 12},
+        "Indonesia": {"status": "Reused", "basic_effort_h": 24, "customize_effort_h": 7},
+        "ASP": {"status": "Customized", "basic_effort_h": 24, "customize_effort_h": 10},
+        "HK": {"status": "Customized", "basic_effort_h": 24, "customize_effort_h": 9}
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "document_name": "Jira Epic Structure — Pilot vs New Market Similarity Score",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Jira Cloud + Custom Similarity Analyzer",
+  "pilot_epic": "GDTDTOP-8801",
+  "pilot_market": "Philippines",
+  "similarity_threshold_pct": 60,
+  "markets": [
+    {
+      "market": "Vietnam",
+      "epic_key": "GDTDTOP-8855",
+      "similarity_score_pct": 42,
+      "deviation_analysis": {
+        "missing_issue_types": ["Sub-task: Security Review", "Story: Compliance Sign-off"],
+        "extra_issue_types": ["Bug: Localization Gap", "Task: Vendor Onboarding"],
+        "reordered_stages": ["M3 Execution placed before M2 Planning"]
+      },
+      "trigger_flag": true,
+      "risk_note": "Epic structure deviates 58% from pilot template (>60% threshold when considering issue hierarchy)."
+    },
+    {
+      "market": "Indonesia",
+      "epic_key": "GDTDTOP-8860",
+      "similarity_score_pct": 78,
+      "deviation_analysis": {
+        "missing_issue_types": [],
+        "extra_issue_types": ["Story: Local Language Support"],
+        "reordered_stages": []
+      },
+      "trigger_flag": false,
+      "risk_note": "Within acceptable variance."
+    },
+    {
+      "market": "ASP",
+      "epic_key": "GDTDTOP-8875",
+      "similarity_score_pct": 65,
+      "deviation_analysis": {
+        "missing_issue_types": ["Sub-task: DR Testing"],
+        "extra_issue_types": ["Story: Multi-Region Sync"],
+        "reordered_stages": []
+      },
+      "trigger_flag": false,
+      "risk_note": "Slight deviation but within threshold."
+    },
+    {
+      "market": "HK",
+      "epic_key": "GDTDTOP-8842",
+      "similarity_score_pct": 55,
+      "deviation_analysis": {
+        "missing_issue_types": ["Story: Stakeholder Approval", "Sub-task: Hosting Review"],
+        "extra_issue_types": ["Bug: Data Migration Issue"],
+        "reordered_stages": ["M3 delayed, ILM moved earlier"]
+      },
+      "trigger_flag": true,
+      "risk_note": "Blocked status caused structural reorganization. Deviation at 45% (55% similarity)."
+    }
+  ]
+}

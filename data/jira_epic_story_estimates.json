@@ -1,0 +1,69 @@
+{
+  "document_name": "Jira Epic/Story — Original Estimate vs Logged Hours",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Jira Cloud",
+  "projects": [
+    {
+      "market": "Philippines",
+      "epic_key": "GDTDTOP-8801",
+      "stories": [
+        {"story_key": "GDTDTOP-8802", "original_estimate_h": 40, "logged_h": 42, "story_points": 5, "status": "Done"},
+        {"story_key": "GDTDTOP-8803", "original_estimate_h": 80, "logged_h": 78, "story_points": 8, "status": "Done"}
+      ],
+      "total_original_estimate_h": 2800,
+      "total_logged_h": 2950,
+      "total_story_points_planned": 1200,
+      "total_story_points_completed": 1200
+    },
+    {
+      "market": "Vietnam",
+      "epic_key": "GDTDTOP-8855",
+      "stories": [
+        {"story_key": "GDTDTOP-8856", "original_estimate_h": 60, "logged_h": 95, "story_points": 5, "status": "In Progress"},
+        {"story_key": "GDTDTOP-8857", "original_estimate_h": 100, "logged_h": 155, "story_points": 8, "status": "In Progress"},
+        {"story_key": "GDTDTOP-8858", "original_estimate_h": 80, "logged_h": 120, "story_points": 8, "status": "To Do"}
+      ],
+      "total_original_estimate_h": 2800,
+      "total_logged_h": 2100,
+      "total_story_points_planned": 1200,
+      "total_story_points_completed": 336
+    },
+    {
+      "market": "Indonesia",
+      "epic_key": "GDTDTOP-8860",
+      "stories": [
+        {"story_key": "GDTDTOP-8861", "original_estimate_h": 50, "logged_h": 48, "story_points": 5, "status": "Done"},
+        {"story_key": "GDTDTOP-8862", "original_estimate_h": 40, "logged_h": 38, "story_points": 5, "status": "In Progress"}
+      ],
+      "total_original_estimate_h": 2400,
+      "total_logged_h": 950,
+      "total_story_points_planned": 1000,
+      "total_story_points_completed": 300
+    },
+    {
+      "market": "ASP",
+      "epic_key": "GDTDTOP-8875",
+      "stories": [
+        {"story_key": "GDTDTOP-8876", "original_estimate_h": 60, "logged_h": 55, "story_points": 5, "status": "Done"},
+        {"story_key": "GDTDTOP-8877", "original_estimate_h": 80, "logged_h": 72, "story_points": 8, "status": "In Progress"}
+      ],
+      "total_original_estimate_h": 3600,
+      "total_logged_h": 1500,
+      "total_story_points_planned": 1500,
+      "total_story_points_completed": 675
+    },
+    {
+      "market": "HK",
+      "epic_key": "GDTDTOP-8842",
+      "stories": [
+        {"story_key": "GDTDTOP-8843", "original_estimate_h": 100, "logged_h": 180, "story_points": 8, "status": "Blocked"},
+        {"story_key": "GDTDTOP-8844", "original_estimate_h": 80, "logged_h": 120, "story_points": 5, "status": "Blocked"}
+      ],
+      "total_original_estimate_h": 3200,
+      "total_logged_h": 1850,
+      "total_story_points_planned": 1400,
+      "total_story_points_completed": 210
+    }
+  ]
+}

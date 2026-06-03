@@ -1,0 +1,73 @@
+{
+  "document_name": "App Demise 10-Milestone Checklist",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Confluence / Excel",
+  "gates": [
+    {
+      "gate_id": "M8-ITSA",
+      "milestone": "M8",
+      "gate_name": "ITSA NFR",
+      "market": "ASP",
+      "expected_date": "2026-07-01",
+      "trigger_points_days": [60, 45, 30, 14, 7],
+      "evidence_required": "ITSA Jira ticket in GDTDTOP, NFR sign-off",
+      "evidence_status": "Missing",
+      "evidence_uploaded_date": null,
+      "days_remaining": 29,
+      "breached": false
+    },
+    {
+      "gate_id": "M4-ILM",
+      "milestone": "M4",
+      "gate_name": "ILM Legal Hold",
+      "market": "Vietnam",
+      "expected_date": "2026-06-20",
+      "trigger_points_days": [60, 45, 30, 14, 7],
+      "evidence_required": "Legal Hold confirmation, retention policy ack",
+      "evidence_status": "Pending",
+      "evidence_uploaded_date": null,
+      "days_remaining": 18,
+      "breached": false
+    },
+    {
+      "gate_id": "M5-SOX",
+      "milestone": "M5",
+      "gate_name": "SOX Control Validation",
+      "market": "Vietnam",
+      "expected_date": "2026-07-15",
+      "trigger_points_days": [60, 45, 30, 14, 7],
+      "evidence_required": "SOX control test results, auditor sign-off",
+      "evidence_status": "Not Started",
+      "evidence_uploaded_date": null,
+      "days_remaining": 43,
+      "breached": false
+    },
+    {
+      "gate_id": "M1-GR",
+      "milestone": "M1",
+      "gate_name": "Gate Review",
+      "market": "Indonesia",
+      "expected_date": "2026-05-15",
+      "trigger_points_days": [60, 45, 30, 14, 7],
+      "evidence_required": "Project charter, stakeholder sign-off",
+      "evidence_status": "Complete",
+      "evidence_uploaded_date": "2026-05-14",
+      "days_remaining": -18,
+      "breached": false
+    },
+    {
+      "gate_id": "M10-FSO",
+      "milestone": "M10",
+      "gate_name": "Final Sign-off",
+      "market": "Philippines",
+      "expected_date": "2026-04-30",
+      "trigger_points_days": [60, 45, 30, 14, 7],
+      "evidence_required": "Final delivery acceptance, CFO sign-off",
+      "evidence_status": "Complete",
+      "evidence_uploaded_date": "2026-04-29",
+      "days_remaining": -33,
+      "breached": false
+    }
+  ]
+}

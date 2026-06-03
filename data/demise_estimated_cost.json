@@ -1,0 +1,68 @@
+{
+  "document_name": "Demise Monitoring List — Estimated Cost USD",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Confluence / Excel",
+  "markets": [
+    {
+      "market": "Philippines",
+      "project_type": "App Demise",
+      "estimated_cost_usd": 450000,
+      "actual_cost_usd": 460000,
+      "cost_variance_usd": 10000,
+      "cost_variance_pct": 2.2,
+      "approval_status": "Approved",
+      "approved_by": "CFO PH"
+    },
+    {
+      "market": "Vietnam",
+      "project_type": "App Demise",
+      "estimated_cost_usd": 400000,
+      "actual_cost_usd": 208000,
+      "cost_variance_usd": 0,
+      "cost_variance_pct": 0.0,
+      "approval_status": "Approved",
+      "approved_by": "CFO VN"
+    },
+    {
+      "market": "Indonesia",
+      "project_type": "App Demise",
+      "estimated_cost_usd": 380000,
+      "actual_cost_usd": 95000,
+      "cost_variance_usd": 0,
+      "cost_variance_pct": 0.0,
+      "approval_status": "Approved",
+      "approved_by": "CFO ID"
+    },
+    {
+      "market": "ASP",
+      "project_type": "App Demise",
+      "estimated_cost_usd": 500000,
+      "actual_cost_usd": 150000,
+      "cost_variance_usd": 0,
+      "cost_variance_pct": 0.0,
+      "approval_status": "Approved",
+      "approved_by": "CFO ASP"
+    },
+    {
+      "market": "ASP",
+      "project_type": "Tier 1 Uplift",
+      "estimated_cost_usd": 300000,
+      "actual_cost_usd": 120000,
+      "cost_variance_usd": 0,
+      "cost_variance_pct": 0.0,
+      "approval_status": "Approved",
+      "approved_by": "CFO ASP"
+    },
+    {
+      "market": "HK",
+      "project_type": "App Demise",
+      "estimated_cost_usd": 420000,
+      "actual_cost_usd": 80000,
+      "cost_variance_usd": 0,
+      "cost_variance_pct": 0.0,
+      "approval_status": "Approved",
+      "approved_by": "CFO HK"
+    }
+  ]
+}

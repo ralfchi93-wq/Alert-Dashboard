@@ -1,0 +1,88 @@
+{
+  "document_name": "Jira GDTDTOP Project Export",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Jira Cloud",
+  "project_key": "GDTDTOP",
+  "epics": [
+    {
+      "epic_key": "GDTDTOP-8801",
+      "market": "Philippines",
+      "summary": "PH App Demise — End-to-End Delivery",
+      "status": "Done",
+      "sprint_velocity_sp": 45,
+      "blocked_flag": false,
+      "story_points_planned": 1200,
+      "story_points_completed": 1200,
+      "original_estimate_hours": 2800,
+      "logged_hours": 2950,
+      "last_transition": "2026-05-14T10:00:00Z"
+    },
+    {
+      "epic_key": "GDTDTOP-8842",
+      "market": "HK",
+      "summary": "HK App Demise — M3 Infrastructure Migration",
+      "status": "Blocked",
+      "sprint_velocity_sp": 22,
+      "blocked_flag": true,
+      "story_points_planned": 1400,
+      "story_points_completed": 210,
+      "original_estimate_hours": 3200,
+      "logged_hours": 1850,
+      "blocked_reason": "Waiting for upstream ILM data classification sign-off from ASP",
+      "last_transition": "2026-05-28T14:30:00Z"
+    },
+    {
+      "epic_key": "GDTDTOP-8855",
+      "market": "Vietnam",
+      "summary": "VN App Demise — M3 Application Decommission",
+      "status": "In Progress",
+      "sprint_velocity_sp": 18,
+      "blocked_flag": false,
+      "story_points_planned": 1200,
+      "story_points_completed": 336,
+      "original_estimate_hours": 2800,
+      "logged_hours": 2100,
+      "last_transition": "2026-06-01T09:00:00Z"
+    },
+    {
+      "epic_key": "GDTDTOP-8860",
+      "market": "Indonesia",
+      "summary": "ID App Demise — M1 Discovery & M2 Planning",
+      "status": "In Progress",
+      "sprint_velocity_sp": 38,
+      "blocked_flag": false,
+      "story_points_planned": 1000,
+      "story_points_completed": 300,
+      "original_estimate_hours": 2400,
+      "logged_hours": 950,
+      "last_transition": "2026-06-02T05:45:00Z"
+    },
+    {
+      "epic_key": "GDTDTOP-8875",
+      "market": "ASP",
+      "summary": "ASP App Demise — M8 ITSA NFR & M4 ILM",
+      "status": "In Progress",
+      "sprint_velocity_sp": 32,
+      "blocked_flag": false,
+      "story_points_planned": 1500,
+      "story_points_completed": 675,
+      "original_estimate_hours": 3600,
+      "logged_hours": 1500,
+      "last_transition": "2026-05-28T09:00:00Z"
+    },
+    {
+      "epic_key": "GDTDTOP-8888",
+      "market": "ASP",
+      "summary": "ASP Tier 1 Uplift — DCP & CQ Track",
+      "status": "In Progress",
+      "sprint_velocity_sp": 28,
+      "blocked_flag": false,
+      "story_points_planned": 800,
+      "story_points_completed": 480,
+      "original_estimate_hours": 2000,
+      "logged_hours": 1200,
+      "last_transition": "2026-05-20T11:00:00Z"
+    }
+  ]
+}

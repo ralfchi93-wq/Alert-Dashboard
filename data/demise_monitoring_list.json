@@ -1,0 +1,92 @@
+{
+  "document_name": "Demise Monitoring List (Delivery Tab)",
+  "version": "v2026.06.02",
+  "last_updated": "2026-06-02T06:00:00Z",
+  "source_system": "Confluence / Excel",
+  "markets": [
+    {
+      "market": "Philippines",
+      "project_type": "App Demise",
+      "expected_start": "2026-01-15",
+      "expected_delivery": "2026-04-30",
+      "actual_delivery": "2026-05-14",
+      "rag_status": "Green",
+      "last_updated": "2026-05-15T08:30:00Z",
+      "delivery_lead": "Maria Santos",
+      "delay_days": 14,
+      "notes": "Pilot complete. Final sign-off obtained. Baseline locked."
+    },
+    {
+      "market": "Vietnam",
+      "project_type": "App Demise",
+      "expected_start": "2026-03-01",
+      "expected_delivery": "2026-09-30",
+      "actual_delivery": null,
+      "rag_status": "Red",
+      "last_updated": "2026-06-01T14:20:00Z",
+      "delivery_lead": "Le T. Nguyen",
+      "delay_days": 0,
+      "notes": "M3 ongoing. Burn rate 52% with 28% completion. Reuse ratio at 58%."
+    },
+    {
+      "market": "Indonesia",
+      "project_type": "App Demise",
+      "expected_start": "2026-04-01",
+      "expected_delivery": "2026-10-15",
+      "actual_delivery": null,
+      "rag_status": "Green",
+      "last_updated": "2026-06-02T05:45:00Z",
+      "delivery_lead": "Budi Raharjo",
+      "delay_days": 0,
+      "notes": "M1 complete. M2 planning underway. CQ submitted for Tier 1 Uplift."
+    },
+    {
+      "market": "ASP",
+      "project_type": "App Demise",
+      "expected_start": "2026-02-15",
+      "expected_delivery": "2026-08-20",
+      "actual_delivery": null,
+      "rag_status": "Amber",
+      "last_updated": "2026-05-28T09:00:00Z",
+      "delivery_lead": "Sarah Wong",
+      "delay_days": 0,
+      "notes": "T-30 approaching for M8 ITSA gate. ITSA Jira not yet raised."
+    },
+    {
+      "market": "ASP",
+      "project_type": "Tier 1 Uplift",
+      "expected_start": "2026-05-01",
+      "expected_delivery": "2026-11-30",
+      "actual_delivery": null,
+      "rag_status": "Amber",
+      "last_updated": "2026-05-20T11:00:00Z",
+      "delivery_lead": "Sarah Wong",
+      "delay_days": 0,
+      "notes": "DCP Tracker 60% complete. CQ submission overdue."
+    },
+    {
+      "market": "HK",
+      "project_type": "App Demise",
+      "expected_start": "2026-04-15",
+      "expected_delivery": "2026-11-15",
+      "actual_delivery": null,
+      "rag_status": "Amber",
+      "last_updated": "2026-05-30T16:00:00Z",
+      "delivery_lead": "David Lau",
+      "delay_days": 0,
+      "notes": "Waiting for upstream HK M3 completion. Expected Delivery not updated in 52 hours."
+    },
+    {
+      "market": "HK",
+      "project_type": "Tier 1 Uplift",
+      "expected_start": "2026-06-01",
+      "expected_delivery": "2026-12-31",
+      "actual_delivery": null,
+      "rag_status": "Green",
+      "last_updated": "2026-05-15T10:00:00Z",
+      "delivery_lead": "David Lau",
+      "delay_days": 0,
+      "notes": "Not started. Awaiting App Demise M3 handoff."
+    }
+  ]
+}
